@@ -2,18 +2,21 @@
 
 ## Estado Geral
 
-Planejamento e documentação concluídos. Pronto para iniciar a implementação da **TASK-001**.
+Em desenvolvimento. Fundação do projeto (`TASK-001`) concluída e validada; pronto para iniciar a **TASK-002**.
 
 ## Progresso
 
 - **Fase atual:** 01 - Fundação e Configuração PWA
 - **Etapa atual:** 01.01 - Setup Inicial e PWA
-- **Última tarefa concluída:** Nenhuma (início do projeto)
-- **Tarefa atual:** TASK-001
+- **Última tarefa concluída:** TASK-001
+- **Tarefa atual:** TASK-002
+
+## Tarefas Concluídas
+
+- [x] TASK-001 — Inicialização do projeto e configuração PWA
 
 ## Tarefas Pendentes
 
-- [ ] TASK-001 — Inicialização do projeto e configuração PWA
 - [ ] TASK-002 — Shell HTML e CSS Mobile Nativo (Glassmorphism)
 - [ ] TASK-003 — Implementação do estado e regras de validação (`state.js`)
 - [ ] TASK-004 — Catálogo de fases e persistência (`levels.js`)
@@ -32,17 +35,26 @@ Planejamento e documentação concluídos. Pronto para iniciar a implementação
 - `IMPLEMENTATION_STATUS.md`
 - `DEVELOPMENT_LOG.md`
 - `AGENTS.md`
+- `.gitignore`
+- `package.json`
+- `jsconfig.json`
+- `vite.config.js`
+- `public/icons/icon.svg`
+
+## Validação
+
+- `npm run typecheck`: aprovado.
 
 ## HANDOFF — Ponto de Retomada
 
 **Próxima ação concreta:**
-Executar a **TASK-001**: inicializar o projeto Vite (`vanilla`), instalar `vite-plugin-pwa` e `typescript` (apenas como devDependency para checagem JSDoc via `tsc --noEmit`), criar `jsconfig.json` com `checkJs: true`, configurar `vite.config.js` com manifest standalone/portrait e gerar ícones SVG/PNG base em `public/icons/`.
+Executar a **TASK-002**: criar `index.html` e `src/style.css` com bloqueio de gestos móveis, safe-areas, HUD superior (nível, desfazer, reiniciar, som) e estilos 3D/glassmorphism para tubos e esferas, além de criar um `src/main.js` mínimo para validar `npm run build` e `npm run typecheck`.
 
 **Antes de continuar:**
 
 1. Ler `AGENTS.md` e `ARCHITECTURE.md`.
-2. Conferir os critérios de aceitação da `TASK-001` em `IMPLEMENTATION_PLAN.md`.
-3. Validar build (`npm run build`) e checagem de tipos (`npx tsc --noEmit`) antes de marcar `TASK-001` como concluída.
+2. Conferir os critérios de aceitação da `TASK-002` em `IMPLEMENTATION_PLAN.md`.
+3. Validar build (`npm run build`) e checagem de tipos (`npm run typecheck`) antes de marcar `TASK-002` como concluída.
 
 ## Bloqueios
 

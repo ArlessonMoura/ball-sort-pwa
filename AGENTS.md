@@ -27,7 +27,7 @@ Inspecione também os arquivos de código existentes antes de criar ou alterar q
 
 Toda tarefa que envolver código só pode ser considerada concluída após executar e validar:
 
-- Checagem de tipos JSDoc: `npx tsc --noEmit`
+- Checagem de tipos JSDoc: `npx tsc -p jsconfig.json --noEmit`
 - Build de produção e geração PWA: `npm run build`
 
 ## 4. Atualização Documental Obrigatória

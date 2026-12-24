@@ -11,7 +11,7 @@
   - **Requisitos / Regras:** RNF-002, RNF-004, RNF-005.
   - **Dependências:** Nenhuma.
   - **Arquivos:** `package.json`, `vite.config.js`, `jsconfig.json`, `public/icons/*`.
-  - **Critérios de Aceitação:** `npm run build` gera `dist/` com `manifest.webmanifest` e `sw.js` sem erros; `npx tsc --noEmit` passa sem erros.
+  - **Critérios de Aceitação:** `npm run build` gera `dist/` com `manifest.webmanifest` e `sw.js` sem erros; `npx tsc -p jsconfig.json --noEmit` passa sem erros.
 
 - **TASK-002: Shell HTML e CSS Mobile Nativo (Glassmorphism)**
   - **Objetivo:** Criar `index.html` e `src/style.css` com bloqueio de gestos móveis, safe-areas, HUD superior (nível, desfazer, reiniciar, som) e estilos 3D/glassmorphism para tubos e esferas.

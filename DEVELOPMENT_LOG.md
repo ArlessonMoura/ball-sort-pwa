@@ -1,5 +1,25 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-001 (Setup Inicial e PWA)
+
+### Contexto
+
+Execução da primeira tarefa do plano de implementação para estruturar o ambiente Vite, checagem JSDoc e suporte offline via PWA.
+
+### Alterações
+
+- Criados `package.json`, `jsconfig.json`, `vite.config.js`, `public/icons/icon.svg` e `.gitignore`.
+- Instaladas as dependências `vite`, `vite-plugin-pwa` e `typescript` (devDependency para `tsc --noEmit`).
+
+### Resultado
+
+`TASK-001` concluída e validada com `npm run typecheck` sem erros.
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Concepção, Definição Arquitetural e Governança Documental
 
 ### Contexto

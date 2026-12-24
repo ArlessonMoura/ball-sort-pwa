@@ -1,0 +1,38 @@
+# Dependências e gerenciadores de pacotes
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Saída de build e PWA (gerados pelo Vite e vite-plugin-pwa)
+dist/
+dist-ssr/
+dev-dist/
+*.local
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.local
+.env.*.local
+
+# Cache de ferramentas e checagem de tipos
+.vite/
+*.tsbuildinfo
+
+# Arquivos temporários do sistema operacional (Linux / macOS / Windows)
+*~
+.directory
+.Trash-*
+.DS_Store
+Thumbs.db
+
+# Configurações pessoais de editor (descomente .vscode/ se não quiser compartilhar settings do workspace)
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
