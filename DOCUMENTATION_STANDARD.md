@@ -774,3 +774,13 @@ A conclusão de uma tarefa deve entregar não apenas código funcional, mas tamb
 **Recomendação de adoção:** mantenha esse manual como um padrão reutilizável, por exemplo, `DOCUMENTATION_STANDARD.md`, em um repositório próprio de templates. Nos projetos individuais, o `AGENTS.md` deve instruir os agentes a seguir esse padrão.
 
 Assim, você separa a metodologia que governa seus projetos da documentação específica de cada produto. Isso permite evoluir seu método sem precisar reconstruí-lo em cada repositório.
+
+---
+
+## Nota de Autoria e Filosofia de Trabalho
+
+Esta metodologia foi concebida a partir de necessidades práticas de engenharia para equilibrar o **ritmo acelerado de entrega proporcionado pelos agentes de IA** com o **controle humano rigoroso sobre cada decisão arquitetural e cada bloco de código**.
+
+Embora sintetize preferências pessoais de fluxo de trabalho, sua estrutura é intencionalmente **simples, didática e acessível** a desenvolvedores de diferentes níveis de experiência. Conceitualmente, apoia-se nos ciclos curtos e na validação contínua do **Extreme Programming (XP)** combinados à rastreabilidade e clareza documental do **Rational Unified Process (RUP)**.
+
+Mais do que automatizar tarefas, este padrão parte do princípio de que programar continua sendo um ofício ativo: ele foi pensado para **ambientes e IDEs agênticas** em que o desenvolvedor mantém à mão todas as ferramentas clássicas da engenharia de software e pode inspecionar, revisar e aprovar cada alteração **diff por diff**, preservando autoria, entendimento técnico e domínio completo sobre o sistema construído.
