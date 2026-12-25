@@ -1,5 +1,38 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-25 — Refinamento de Game Design v2.1 (Níveis Pro, Expert, Ultra Procedural e Alto Contraste de Cores)
+
+### Contexto
+
+Atendimento às melhorias de game design na curva dos níveis avançados: reorganização do penúltimo nível para **Nível 12 (Pro)** com 35 partidas estruturadas (21 com 1 tubo livre e 40% Mystery), estabelecimento do **Nível 13 (Expert)** como patamar procedural infinito padrão (70% 1 tubo livre e 30% Mystery), Nível Ultra procedural (20% de chance) como evento de desafio extremo e refinamento das 14 cores da paleta para contraste e diferenciação máxima.
+
+### Alterações
+
+- **Refinamento de Cores (`src/style.css`):**
+  - Reajustados gradientes e luminosidade dos 14 tokens de cores (`cyan`, `magenta`, `amber`, `emerald`, `violet`, `coral`, `lime`, `cobalt`, `crimson`, `teal`, `rose`, `lemon`, `silver`, `bronze`) para eliminar ambiguidades entre cores próximas em telas mobile.
+- **Níveis e Progressão (`src/game/levels.js`):**
+  - Nível 11 mantido como antepenúltimo (transição equilibrada).
+  - Nível 12 definido como **Pro**, contendo exatamente 35 games determinísticos (21 games com 1 único tubo livre e 40% de chance de esferas ocultas).
+  - Nível 13+ definido como **Expert** no ciclo procedural infinito padrão, com **70% de chance de 1 tubo livre** e **30% de chance de Mystery Ball**.
+  - O **Nível Ultra** mantido proceduralmente com **20% de chance** de surgimento no ciclo avançado.
+- **HUD e Interface (`src/main.js`):**
+  - Atualizado a renderização do número do nível no HUD para exibir os nomes textuais **Pro**, **Expert** e **Ultra** de forma orgânica.
+  - Atualizados os textos do Modal de Vitória para refletir Nível Pro e Expert.
+
+### Resultado
+
+- Validação estática: `npx tsc -p jsconfig.json --noEmit` (0 erros).
+- Build de produção: `npm run build` aprovado sem erros (**16.43 kB gzip**).
+
+### Documentos afetados
+
+- `src/style.css`
+- `src/game/levels.js`
+- `src/main.js`
+- `DEVELOPMENT_LOG.md`
+- `IMPLEMENTATION_STATUS.md`
+
+
 ## 2026-12-25 — Conclusão da TASK-013 (Orquestração v2.0 em main.js e Validação Final)
 
 ### Contexto

@@ -100,8 +100,8 @@ export const LEGACY_STORAGE_KEY_V1 = 'ball-sort-pwa:progress:v1';
  */
 export const INFINITE_PROBABILITIES = Object.freeze({
   ultraChance: 0.2,
-  mysteryChance: 0.4,
-  singleEmptyChance: 0.4,
+  mysteryChance: 0.3,     // 30% chance de Mystery Ball no Nível Expert (ciclo padrão)
+  singleEmptyChance: 0.7, // 70% chance de 1 tubo livre no Nível Expert (ciclo padrão)
 });
 
 /**
@@ -361,7 +361,7 @@ export const CAMPAIGN_STAGES = Object.freeze([
       [],
     ]),
   ]),
-  // Nível 11 — Fluxo prazeroso (6 cores, 2 tubos auxiliares)
+  // Nível 11 — Antepenúltimo (transição equilibrada)
   Object.freeze([
     freezeTubes([
       ['violet', 'coral', 'magenta', 'amber'],
@@ -374,19 +374,21 @@ export const CAMPAIGN_STAGES = Object.freeze([
       [],
     ]),
   ]),
-  // Nível 12 — Fluxo prazeroso e entrada no infinito (6 cores, 2 tubos auxiliares)
-  Object.freeze([
-    freezeTubes([
-      ['amber', 'magenta', 'violet', 'magenta'],
-      ['emerald', 'cyan', 'coral', 'cyan'],
-      ['emerald', 'amber', 'magenta', 'violet'],
-      ['emerald', 'cyan', 'violet', 'magenta'],
-      ['coral', 'amber', 'cyan', 'coral'],
-      ['coral', 'emerald', 'amber', 'violet'],
-      [],
-      [],
-    ]),
-  ]),
+  // Nível 12 — Pro (35 games gerados proceduralmente com seed determinística: 21 com 1 tubo livre, 40% Mystery)
+  Object.freeze(
+    Array.from({ length: 35 }, (_, stageIdx) => {
+      const seed = (0x51b31200 + stageIdx * 101) >>> 0;
+      const singleEmpty = stageIdx < 21; // Exatamente 21 games com 1 tubo livre
+      const rng = createSeededRng(seed);
+      const mystery = rng() < 0.4;
+      const generated = generateStandardInfiniteLevel(seed, {
+        numColors: 7,
+        singleEmpty,
+        mystery,
+      });
+      return freezeTubes(generated.tubes);
+    })
+  ),
 ]);
 
 /**
@@ -447,7 +449,9 @@ export function isInfiniteLevel(levelNumber) {
  * Retorna a quantidade de partidas (sub-fases) de um nível (1-based) (`BR-011`):
  * - Níveis 1 a 4: `2` partidas;
  * - Níveis 5 a 10: `3` partidas;
- * - Níveis 11+: `1` partida.
+ * - Nível 11: `1` partida;
+ * - Nível 12 (Pro): `35` partidas;
+ * - Níveis 13+ (Expert / Ultra Infinito): `1` partida por semente.
  * @param {number} levelNumber
  * @returns {number}
  */
@@ -462,6 +466,9 @@ export function getStageCountForLevel(levelNumber) {
   }
   if (normalized <= 10) {
     return 3;
+  }
+  if (normalized === 12) {
+    return 35;
   }
   return 1;
 }
@@ -569,16 +576,27 @@ export function resolveStageDescriptor(progress) {
   if (!isInfiniteLevel(levelNumber)) {
     const stages = CAMPAIGN_STAGES[levelIndex];
     const tubes = freezeTubes(stages[stageIndex]);
+    const isProLevel = levelNumber === 12;
+    const singleEmpty = tubes.filter((tube) => tube.length === 0).length === 1;
+
+    // Para o Nível 12 (Pro), calculamos o estado de mystery a partir da seed determinística da sub-fase.
+    let mystery = false;
+    if (isProLevel) {
+      const stageSeed = (0x51b31200 + stageIndex * 101) >>> 0;
+      const rng = createSeededRng(stageSeed);
+      mystery = rng() < 0.4;
+    }
+
     return Object.freeze({
       levelIndex,
       levelNumber,
       stageIndex,
       stageCount,
       isProcedural: false,
-      seed: null,
+      seed: isProLevel ? (0x51b31200 + stageIndex * 101) >>> 0 : null,
       mode: 'standard',
-      mystery: false,
-      singleEmpty: tubes.filter((tube) => tube.length === 0).length === 1,
+      mystery,
+      singleEmpty,
       tubes,
       hiddenMasks: visibleMasksFor(tubes),
     });

@@ -219,7 +219,15 @@ function syncTubeVisualState(index) {
  * Atualiza os controles do HUD e os badges do nível atual (RF-006, RF-010, RF-013).
  */
 function syncHud() {
-  levelNumberEl.textContent = String(currentDescriptor.levelNumber);
+  if (currentDescriptor.levelNumber === 12) {
+    levelNumberEl.textContent = 'Pro';
+  } else if (currentDescriptor.mode === 'ultra') {
+    levelNumberEl.textContent = 'Ultra';
+  } else if (currentDescriptor.levelNumber >= 13) {
+    levelNumberEl.textContent = 'Expert';
+  } else {
+    levelNumberEl.textContent = String(currentDescriptor.levelNumber);
+  }
 
   if (currentDescriptor.stageCount > 1) {
     levelStageEl.hidden = false;
@@ -300,10 +308,12 @@ function openVictoryModal() {
     currentDescriptor.stageCount > 1 &&
     currentDescriptor.stageIndex + 1 < currentDescriptor.stageCount
   ) {
-    victorySubtitleEl.textContent = `Partida ${currentDescriptor.stageIndex + 1} de ${currentDescriptor.stageCount} do Nível ${currentDescriptor.levelNumber} concluída!`;
+    const name = currentDescriptor.levelNumber === 12 ? 'Pro' : `Nível ${currentDescriptor.levelNumber}`;
+    victorySubtitleEl.textContent = `Partida ${currentDescriptor.stageIndex + 1} de ${currentDescriptor.stageCount} do ${name} concluída!`;
     nextLevelBtn.textContent = 'Próxima partida';
   } else {
-    victorySubtitleEl.textContent = `Nível ${currentDescriptor.levelNumber} concluído com sucesso.`;
+    const name = currentDescriptor.levelNumber === 12 ? 'Pro' : currentDescriptor.levelNumber >= 13 ? 'Expert' : `Nível ${currentDescriptor.levelNumber}`;
+    victorySubtitleEl.textContent = `${name} concluído com sucesso.`;
     nextLevelBtn.textContent = 'Próximo nível';
   }
 
