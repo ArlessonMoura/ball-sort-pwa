@@ -21,6 +21,7 @@
 
 - [x] TASK-001 a TASK-013 — Infraestrutura, Motor Lógico, Juice, Partículas, Geração Procedural e Orquestração v2.0
 - [x] TASK-v2.1 — Refinamento da Paleta de Alto Contraste, Nível 12 (Pro com 35 games), Nível 13 (Expert Infinito Padrão com 70% 1-Empty / 30% Mystery) e Nível Ultra Procedural (20%).
+- [x] TASK-Metadata-OG — Configuração de metadados Open Graph, Twitter Cards e link canônico.
 
 ## Arquivos Criados / Atualizados
 
@@ -42,7 +43,7 @@
 ## HANDOFF — Ponto de Retomada
 
 **Próxima ação concreta:**
-Projeto v2.1 **concluído com sucesso**. Nenhuma ação pendente.
+Projeto v2.1 **concluído com sucesso** com suporte a metadados OG. Nenhuma ação pendente.
 
 ## Decisões / Confirmações Pendentes
 

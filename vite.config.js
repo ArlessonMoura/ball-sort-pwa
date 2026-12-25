@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/icon.svg'],
+      includeAssets: ['icons/icon.svg', 'icons/og-image.svg'],
       manifest: {
         name: 'Ball Sort Puzzle',
         short_name: 'Ball Sort',

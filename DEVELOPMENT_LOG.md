@@ -1,4 +1,35 @@
 # DEVELOPMENT_LOG.md
+## 2026-12-25 — Conclusão da TASK-Metadata-OG (Configuração Open Graph e Twitter Cards)
+
+### Contexto
+
+Finalização da configuração de metadados para redes sociais (Open Graph e Twitter Cards) e link canônico na `index.html`, utilizando a URL oficial do deploy (`https://ball-sort-pwa.netlify.app/`) e garantindo o precache do asset `icons/og-image.svg` no `vite.config.js`.
+
+### Alterações
+
+- Adicionado/Validado as Meta tags:
+  - Canonical Link
+  - `og:*` (site_name, title, description, url, image, etc.)
+  - `twitter:*` (card, title, description, image)
+- Atualizado `vite.config.js`:
+  - `includeAssets` inclui `'icons/og-image.svg'`.
+
+### Resultado
+
+- Metadados configurados e validados no `index.html`.
+- `npm run build` inclui `icons/og-image.svg` no precache do Service Worker.
+- Validação estática: `npx tsc -p jsconfig.json --noEmit` aprovado.
+- Build de produção: `npm run build` aprovado sem erros.
+
+### Documentos afetados
+
+- `index.html`
+- `vite.config.js`
+- `DEVELOPMENT_LOG.md`
+- `IMPLEMENTATION_STATUS.md`
+- `IMPLEMENTATION_PLAN.md`
+
+
 
 ## 2026-12-25 — Refinamento de Game Design v2.1 (Níveis Pro, Expert, Ultra Procedural e Alto Contraste de Cores)
 

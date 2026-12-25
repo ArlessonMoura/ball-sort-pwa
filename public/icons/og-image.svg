@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bg-glow1" cx="18%" cy="12%" r="45%">
+      <stop offset="0%" stop-color="#00c4f0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00c4f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-glow2" cx="84%" cy="20%" r="45%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-glow3" cx="50%" cy="90%" r="50%">
+      <stop offset="0%" stop-color="#ff2a85" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ff2a85" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f111a"/>
+      <stop offset="50%" stop-color="#141726"/>
+      <stop offset="100%" stop-color="#0c0e16"/>
+    </linearGradient>
+    <linearGradient id="tube-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="85%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="ball-cyan" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#bbf7ff"/>
+      <stop offset="40%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#004d73"/>
+    </radialGradient>
+    <radialGradient id="ball-magenta" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffb8dc"/>
+      <stop offset="40%" stop-color="#ff1478"/>
+      <stop offset="100%" stop-color="#7a0038"/>
+    </radialGradient>
+    <radialGradient id="ball-amber" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fff2b8"/>
+      <stop offset="40%" stop-color="#ff9100"/>
+      <stop offset="100%" stop-color="#7c3a00"/>
+    </radialGradient>
+    <radialGradient id="ball-emerald" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#bbf8d6"/>
+      <stop offset="40%" stop-color="#00c875"/>
+      <stop offset="100%" stop-color="#00502c"/>
+    </radialGradient>
+    <radialGradient id="ball-violet" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ebd6ff"/>
+      <stop offset="40%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#37187a"/>
+    </radialGradient>
+    <radialGradient id="ball-gloss" cx="30%" cy="25%" r="35%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg-base)"/>
+  <rect width="1200" height="630" fill="url(#bg-glow1)"/>
+  <rect width="1200" height="630" fill="url(#bg-glow2)"/>
+  <rect width="1200" height="630" fill="url(#bg-glow3)"/>
+  <g transform="translate(100, 185)">
+    <rect x="0" y="0" width="136" height="34" rx="17" fill="rgba(255, 255, 255, 0.08)" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1.5"/>
+    <text x="68" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#00d4ff" text-anchor="middle" letter-spacing="2">PWA OFFLINE</text>
+    <text x="0" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="900" fill="#f3f6ff" letter-spacing="-1.5">Ball Sort</text>
+    <text x="0" y="175" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="900" fill="#00d4ff" letter-spacing="-1.5">Puzzle</text>
+    <text x="0" y="235" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="rgba(243, 246, 255, 0.72)">Ordenação de esferas com física fluida 60fps,</text>
+    <text x="0" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="rgba(243, 246, 255, 0.72)">visual glassmorphism 3D e níveis infinitos.</text>
+    <g transform="translate(0, 315)">
+      <rect x="0" y="0" width="145" height="38" rx="12" fill="rgba(255, 42, 133, 0.16)" stroke="rgba(255, 42, 133, 0.4)" stroke-width="1.5"/>
+      <text x="72.5" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffb8dc" text-anchor="middle">Modo Ultra 14+</text>
+      <rect x="157" y="0" width="135" height="38" rx="12" fill="rgba(139, 92, 246, 0.16)" stroke="rgba(139, 92, 246, 0.4)" stroke-width="1.5"/>
+      <text x="224.5" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ebd6ff" text-anchor="middle">Mystery Ball</text>
+      <rect x="304" y="0" width="125" height="38" rx="12" fill="rgba(255, 145, 0, 0.16)" stroke="rgba(255, 145, 0, 0.4)" stroke-width="1.5"/>
+      <text x="366.5" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#fff2b8" text-anchor="middle">Nível Expert</text>
+    </g>
+  </g>
+  <g transform="translate(730, 95)">
+    <g transform="translate(0, 40)">
+      <rect x="0" y="0" width="104" height="380" rx="52" fill="url(#tube-glass)" stroke="rgba(255, 255, 255, 0.35)" stroke-width="3"/>
+      <ellipse cx="52" cy="0" rx="54" ry="12" fill="rgba(255, 255, 255, 0.18)" stroke="rgba(255, 255, 255, 0.45)" stroke-width="2"/>
+      <circle cx="52" cy="320" r="41" fill="url(#ball-cyan)"/>
+      <ellipse cx="44" cy="310" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <circle cx="52" cy="230" r="41" fill="url(#ball-cyan)"/>
+      <ellipse cx="44" cy="220" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <circle cx="52" cy="140" r="41" fill="url(#ball-cyan)"/>
+      <ellipse cx="44" cy="130" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <circle cx="52" cy="50" r="41" fill="url(#ball-cyan)"/>
+      <ellipse cx="44" cy="40" rx="16" ry="10" fill="url(#ball-gloss)"/>
+    </g>
+    <g transform="translate(130, 40)">
+      <rect x="0" y="0" width="104" height="380" rx="52" fill="url(#tube-glass)" stroke="rgba(255, 255, 255, 0.35)" stroke-width="3"/>
+      <ellipse cx="52" cy="0" rx="54" ry="12" fill="rgba(255, 255, 255, 0.18)" stroke="rgba(255, 255, 255, 0.45)" stroke-width="2"/>
+      <circle cx="52" cy="320" r="41" fill="url(#ball-magenta)"/>
+      <ellipse cx="44" cy="310" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <circle cx="52" cy="230" r="41" fill="url(#ball-amber)"/>
+      <ellipse cx="44" cy="220" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <circle cx="52" cy="140" r="41" fill="url(#ball-emerald)"/>
+      <ellipse cx="44" cy="130" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <circle cx="52" cy="-40" r="41" fill="url(#ball-magenta)"/>
+      <ellipse cx="44" cy="-50" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <ellipse cx="52" cy="-40" rx="43" ry="43" fill="none" stroke="#ff1478" stroke-width="2.5" opacity="0.6"/>
+    </g>
+    <g transform="translate(260, 40)">
+      <rect x="0" y="0" width="104" height="380" rx="52" fill="url(#tube-glass)" stroke="rgba(255, 255, 255, 0.35)" stroke-width="3"/>
+      <ellipse cx="52" cy="0" rx="54" ry="12" fill="rgba(255, 255, 255, 0.18)" stroke="rgba(255, 255, 255, 0.45)" stroke-width="2"/>
+      <circle cx="52" cy="320" r="41" fill="url(#ball-violet)"/>
+      <ellipse cx="44" cy="310" rx="16" ry="10" fill="url(#ball-gloss)"/>
+      <circle cx="52" cy="230" r="41" fill="url(#ball-violet)"/>
+      <ellipse cx="44" cy="220" rx="16" ry="10" fill="url(#ball-gloss)"/>
+    </g>
+  </g>
+</svg>
