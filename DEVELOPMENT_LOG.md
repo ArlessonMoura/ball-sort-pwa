@@ -1,5 +1,27 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-009 (Expansão de Cores e Mystery Mode em `state.js`)
+
+### Contexto
+
+Primeira tarefa da Fase 05 (v2.0): preparar o motor lógico puro para suportar o **Nível Ultra** (`12+` cores) e a mecânica de **bolas ocultas (*Mystery Mode*)** conforme `ADR-005`.
+
+### Alterações
+
+- Expandido `BALL_COLORS` / `BallColor` em `src/game/state.js` de `6` para **`14` cores distintas** (`cyan`, `magenta`, `amber`, `emerald`, `violet`, `coral` + `lime`, `cobalt`, `crimson`, `teal`, `rose`, `lemon`, `silver`, `bronze`).
+- Adicionados tipos `TubeHiddenMask`, campo `revealedInSource` em `Move`, e campos `initialHiddenMasks` / `hiddenMasks` em `GameState` (e `revealedInSource` no ramo `'move'` de `InteractionResult`).
+- Adicionados helpers `isBallHidden` e `hasHiddenBalls`.
+- Atualizados `createInitialState` (3º parâmetro `initialHiddenMasks` opcional, garantindo retrocompatibilidade e esfera do topo sempre visível — `BR-013`), `isTubeComplete`, `isLevelWon`, `applyMove` (revelação automática ao expor no topo), `undoMove` (re-ocultamento exato ao desfazer) e `resetLevel` (restauração das máscaras iniciais).
+
+### Resultado
+
+`TASK-009` concluída e validada com testes Node (`ALL_STATE_V2_TESTS_PASSED`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (12.41 kB gzip).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Planejamento v2.0: Tutorial Invisível, Geração Procedural Infinita e Nível Ultra
 
 ### Contexto
