@@ -2,14 +2,14 @@
 
 ## Estado Geral
 
-Em desenvolvimento. `TASK-001` a `TASK-006` concluídas e validadas; pronto para iniciar a **TASK-007**.
+Em desenvolvimento. Fase 01, Fase 02 e Fase 03 (`TASK-001` a `TASK-007`) concluídas e validadas; pronto para iniciar a **TASK-008** (tarefa final).
 
 ## Progresso
 
-- **Fase atual:** 03 - Motor de "Juice" (Animações, Áudio e Partículas)
-- **Etapa atual:** 03.01 - Física Visual e Feedback Sensorial
-- **Última tarefa concluída:** TASK-006
-- **Tarefa atual:** TASK-007
+- **Fase atual:** 04 - Integração, Polimento e Validação Final
+- **Etapa atual:** 04.01 - Orquestração e Acabamento
+- **Última tarefa concluída:** TASK-007
+- **Tarefa atual:** TASK-008
 
 ## Tarefas Concluídas
 
@@ -19,10 +19,10 @@ Em desenvolvimento. `TASK-001` a `TASK-006` concluídas e validadas; pronto para
 - [x] TASK-004 — Catálogo de fases e persistência (`levels.js`)
 - [x] TASK-005 — Motor de animação WAAPI (`animator.js`)
 - [x] TASK-006 — Sintetizador Web Audio e Háptico (`audio.js`)
+- [x] TASK-007 — Efeito de partículas de conclusão (`particles.js`)
 
 ## Tarefas Pendentes
 
-- [ ] TASK-007 — Efeito de partículas de conclusão (`particles.js`)
 - [ ] TASK-008 — Orquestração principal (`main.js`) e Modal de Vitória
 
 ## Arquivos Criados
@@ -47,24 +47,25 @@ Em desenvolvimento. `TASK-001` a `TASK-006` concluídas e validadas; pronto para
 - `src/game/levels.js`
 - `src/juice/animator.js`
 - `src/juice/audio.js`
+- `src/juice/particles.js`
 
 ## Validação
 
-- `node` mock AudioContext & Vibration API checks (`TASK-006`): aprovado (`ALL_AUDIO_TESTS_PASSED` — fallback sem APIs, unlock lazy, respeito ao mudo, 14/14 osciladores iniciados e parados, padrões hápticos).
+- `node` mock DOM & GPU-only checks (`TASK-007`): aprovado (`ALL_PARTICLES_TESTS_PASSED` — apenas `transform`/`opacity`, posicionamento exato no topo do tubo, limpeza completa de todos os 5 overlays e 46 partículas do DOM após `burstAtPoint`, `burstAtTube` e `burstVictory`).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros.
 - `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, `workbox-9c191d2f.js`, 7 entradas em precache / 15.34 KiB).
 
 ## HANDOFF — Ponto de Retomada
 
 **Próxima ação concreta:**
-Executar a **TASK-007**: implementar `src/juice/particles.js` com `// @ts-check`, tipagem JSDoc completa e explosão leve de partículas brilhantes ao completar um tubo (4 cores iguais) e na vitória da fase (`RF-004`, `RF-005`, `RNF-001`).
+Executar a **TASK-008**: concluir a orquestração em `src/main.js` e adicionar o Modal de Vitória em `index.html` e `src/style.css`, integrando `state.js`, `levels.js`, `animator.js`, `audio.js` e `particles.js` para fechar o fluxo completo jogável (`BR-001` a `BR-010`, `RF-001` a `RF-009`).
 
 **Antes de continuar:**
 
-1. Ler `AGENTS.md`, `IMPLEMENTATION_STATUS.md` e `IMPLEMENTATION_PLAN.md`.
-2. Garantir que todas as animações de partículas usem apenas propriedades compostas por GPU (`transform`, `opacity` — `RNF-001`) e respeitem `prefers-reduced-motion`.
-3. Garantir que os nós de partículas sejam posicionados na coordenada exata do tubo completado (ou centro do tabuleiro na vitória) e **removidos do DOM** automaticamente após o término da animação.
-4. Validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` antes de marcar a `TASK-007` como concluída.
+1. Ler `AGENTS.md`, `IMPLEMENTATION_STATUS.md`, `IMPLEMENTATION_PLAN.md` e `PRODUCT_SPEC.md`.
+2. Garantir bloqueio de entrada durante animações (`BR-010` via `setAnimating` + `try/finally`) para evitar condições de corrida em toques rápidos.
+3. Conectar: seleção/desseleção/redirecionamento com tremor sutil no tubo inválido, transferência parabólica (`animateTransfer`), destaque dourado `.is-complete` + partículas (`burstAtTube`) + som/háptico (`playTubeComplete`), Undo (`#btn-undo` desabilitado quando histórico vazio), Reset (`#btn-reset`), botão de Som (`#btn-sound` persistindo em `levels.js` via `saveAudioPreferences`) e avanço de fase persistindo `saveCurrentLevelIndex`.
+4. Validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` (conferir tamanho total gzip < 100 KB conforme `RNF-005`) antes de marcar a `TASK-008` como concluída.
 
 ## Bloqueios
 

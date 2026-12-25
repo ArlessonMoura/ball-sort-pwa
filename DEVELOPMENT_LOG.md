@@ -1,5 +1,30 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-007 (Efeito de Partículas de Conclusão)
+
+### Contexto
+
+Conclusão da Fase 03 com o módulo leve de partículas em GPU (`src/juice/particles.js`) para destaque de tubo completo e vitória de fase (`RF-004`, `RF-005`, `RNF-001`).
+
+### Alterações
+
+- Criado `src/juice/particles.js` com `// @ts-check`, tipagem JSDoc completa, paletas `GOLD_COLORS` e `BALL_PARTICLE_COLORS`.
+- Exportadas `burstAtPoint`, `burstAtTube` (explosão posicionada no topo do tubo combinando dourado + cor das esferas) e `burstVictory` (3 ondas escalonadas com as cores do domínio + dourado).
+- Animações WAAPI restritas a `transform` e `opacity`, com respeito a `prefers-reduced-motion`.
+
+### Decisões
+
+- Utilizar um contêiner `position: fixed; pointer-events: none` efêmero por explosão e removê-lo em `finally` após `Promise.all`, garantindo zero vazamento de nós no DOM mesmo em disparos simultâneos.
+
+### Resultado
+
+`TASK-007` concluída e validada com testes em Node/mock DOM (`ALL_PARTICLES_TESTS_PASSED`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (build PWA válido).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-006 (Sintetizador Web Audio e Háptico)
 
 ### Contexto
