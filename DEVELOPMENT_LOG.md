@@ -1,5 +1,26 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Correção do namespace SVG em `public/icons/icon.svg`
+
+### Contexto
+
+Ajuste do ícone PWA para garantir reconhecimento correto como imagem SVG externa em navegadores, favicons e instalação no Android.
+
+### Alterações
+
+- Corrigido o atributo `xmlns` em `public/icons/icon.svg` de `"http://w3.org"` para `"http://www.w3.org/2000/svg"`.
+- Confirmada a remoção do espaço inicial no nome de `ARCHITECTURE.md`.
+- Removida a lista de pendências opcionais já resolvidas em `IMPLEMENTATION_STATUS.md`.
+
+### Resultado
+
+Validado com `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (`dist/icons/icon.svg` atualizado no precache PWA).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-008 (Orquestração Principal e Modal de Vitória)
 
 ### Contexto

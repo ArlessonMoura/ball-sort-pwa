@@ -64,11 +64,6 @@ Nenhuma tarefa pendente no escopo de `TASK-001` a `TASK-008`.
 **Próxima ação concreta:**
 Realizar validação manual no navegador e em dispositivo Android (`npm run preview` ou deploy HTTPS): instalar como PWA, testar modo offline, confirmar bloqueio de gestos/scroll, resposta tátil/áudio após primeiro toque, animações em 60fps e fluxo completo das 12 fases.
 
-**Itens opcionais de manutenção identificados (fora do escopo de `TASK-001`–`TASK-008`):**
-
-1. Renomear ` ARCHITECTURE.md` removendo o espaço inicial do nome do arquivo.
-2. Corrigir `xmlns="http://w3.org"` para `xmlns="http://www.w3.org/2000/svg"` em `public/icons/icon.svg`.
-
 ## Bloqueios
 
 Nenhum.
