@@ -1,5 +1,29 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-011 (Campanha 1–12, Ciclo Infinito e Persistência v2)
+
+### Contexto
+
+Implementação da curva de progressão v2.0 (tutorial invisível em sub-fases + ciclo procedural infinito com Nível Ultra) em `src/game/levels.js`, mantendo retrocompatibilidade temporária com `src/main.js` (v1.0) até a `TASK-013`.
+
+### Alterações
+
+- Estruturado `CAMPAIGN_STAGES` com **28 partidas fixas** usando a paleta base de 6 cores:
+  - Níveis 1–4: `2` partidas cada (`8` games — tutorial não explícito);
+  - Níveis 5–10: `3` partidas cada (`18` games — fixação e evolução);
+  - Níveis 11–12: `1` partida cada (fluxo avançado / entrada no infinito).
+- Exportados `INFINITE_PROBABILITIES`, `getFixedLevelCount`, `isInfiniteLevel`, `getStageCountForLevel`, `rollInfiniteModifiers`, `resolveStageDescriptor` e `advanceProgress`.
+- Atualizada a persistência para `STORAGE_KEY = 'ball-sort-pwa:progress:v2'` (`version`, `levelIndex`, `stageIndex`, `seed`, `mode`, `mystery`, `singleEmpty`, `soundEnabled`, `hapticsEnabled`) com migração automática da chave legada `v1`.
+
+### Resultado
+
+`TASK-011` concluída e validada com testes Node (`ALL_LEVELS_V2_TESTS_PASSED`: 28/28 partidas fixas solucionáveis; distribuição em 10.000 sorteios `ultra=20.3%`, `std mystery=40.8%`, `std 1-empty=39.5%`, `std both=16.2%`; migração `v1 → v2` OK), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**12.99 kB gzip**).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-010 (Gerador Procedural Determinístico)
 
 ### Contexto

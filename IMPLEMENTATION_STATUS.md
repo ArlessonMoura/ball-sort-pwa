@@ -2,15 +2,15 @@
 
 ## Estado Geral
 
-Em evolução para a **v2.0** (`TASK-001` a `TASK-010` concluídas e validadas). Próxima tarefa: **TASK-011** (`src/game/levels.js`).
+Em evolução para a **v2.0** (`TASK-001` a `TASK-011` concluídas e validadas). Próxima tarefa: **TASK-012** (UI adaptativa para `14` cores, bolas ocultas, densidade Ultra e badges no HUD).
 
 ## Progresso
 
-- **Versão vigente no código:** v1.0 + `state.js` v2.0 + `generator.js` v2.0
+- **Versão vigente no código:** v1.0 + `state.js` / `generator.js` / `levels.js` v2.0
 - **Fase atual:** 05 - Tutorial Invisível, Geração Procedural e Modo Ultra (v2.0)
-- **Etapa atual:** 05.02 - Progressão em Faixas e Persistência Expandida
-- **Última tarefa concluída:** TASK-010
-- **Tarefa atual:** TASK-011
+- **Etapa atual:** 05.03 - Interface Adaptativa e Integração Final v2.0
+- **Última tarefa concluída:** TASK-011
+- **Tarefa atual:** TASK-012
 
 ## Tarefas Concluídas
 
@@ -24,10 +24,10 @@ Em evolução para a **v2.0** (`TASK-001` a `TASK-010` concluídas e validadas).
 - [x] TASK-008 — Orquestração principal (`main.js`) e Modal de Vitória
 - [x] TASK-009 — Expansão da paleta (`12+` cores) e *Mystery Mode* em `state.js`
 - [x] TASK-010 — Gerador procedural determinístico (`src/game/generator.js`)
+- [x] TASK-011 — Campanha 1–10 (tutorial invisível), transição 11–12 e ciclo infinito em `levels.js`
 
 ## Tarefas Pendentes (Evolução v2.0)
 
-- [ ] TASK-011 — Campanha 1–10 (tutorial invisível), transição 11–12 e ciclo infinito em `levels.js`
 - [ ] TASK-012 — Paleta visual `12+` cores, esferas ocultas, densidade Ultra e badges no HUD
 - [ ] TASK-013 — Orquestração v2.0 em `main.js` e validação final
 
@@ -51,34 +51,34 @@ Em evolução para a **v2.0** (`TASK-001` a `TASK-010` concluídas e validadas).
 - `src/main.js`
 - `src/game/state.js` *(atualizado na TASK-009: 14 cores + Mystery Mode)*
 - `src/game/generator.js` *(criado na TASK-010: gerador procedural reverso semeado)*
-- `src/game/levels.js`
+- `src/game/levels.js` *(atualizado na TASK-011: 28 partidas fixas + ciclo infinito + persistência v2)*
 - `src/juice/animator.js`
 - `src/juice/audio.js`
 - `src/juice/particles.js`
 
 ## Validação
 
-- `node` tests (`TASK-010` — 300 seeds): aprovado (`ALL_GENERATOR_TESTS_PASSED`):
-  - **Standard (100/100):** média `0.26 ms`, máx `2.07 ms` (`RNF-006`: < 100 ms);
-  - **Ultra (200/200 — 14..16 tubos, 12..14 cores, `1e=108`, `2e=92`, mystery=true):** média `0.77 ms`, máx `9.05 ms`;
-  - Determinismo exato, 4 esferas/cor, zero tubos pré-completados, topo sempre visível (`BR-013`), replay direto validado via `canMove`/`isLevelWon` e zero globals DOM/`window`/`localStorage`.
+- `node` tests (`TASK-011`): aprovado (`ALL_LEVELS_V2_TESTS_PASSED`):
+  - **28/28 partidas fixas solucionáveis** (Níveis 1–4 × 2 = 8; Níveis 5–10 × 3 = 18; Níveis 11–12 × 1 = 2);
+  - **Distribuição (10.000 amostras):** `ultra=20.3%`, `std mystery=40.8%`, `std 1-empty=39.5%`, `std both=16.2%`;
+  - Progressão `1.1 → 12.1 → 13` determinística, migração segura `v1 → v2` no `localStorage` e zero globals DOM/`window`/`HTMLElement`.
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros.
-- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, 7 entradas em precache / 39.98 KiB; total HTML+CSS+JS = **12.41 kB gzip**).
+- `npm run build`: aprovado (`dist/` com `manifest.webmanifest`, `sw.js`, 7 entradas / 43.45 KiB; total HTML+CSS+JS = **12.99 kB gzip**).
 
 ## HANDOFF — Ponto de Retomada
 
 **Próxima ação concreta:**
-Executar a **TASK-011**: atualizar `src/game/levels.js` para implementar:
-1. **Níveis 1 a 4** com exatamente **2 partidas cada** (`8` partidas fixas — tutorial não explícito);
-2. **Níveis 5 a 10** com exatamente **3 partidas cada** (`18` partidas fixas — fixação/evolução);
-3. **Níveis 11 e 12** como transição ao fluxo avançado e ativação do **ciclo procedural infinito** usando `src/game/generator.js` (`20%` chance de **Nível Ultra**; nos `80%` padrão, `40%` bolas ocultas e `40%` apenas `1` tubo livre);
-4. Persistência expandida no `localStorage` (`level`, `stageIndex`, `seed`, `mode`, `mystery`, `singleEmpty`, `soundEnabled`, `hapticsEnabled`) com migração/fallback seguro para o formato v1.0.
+Executar a **TASK-012**: atualizar `index.html`, `src/style.css` e `src/juice/particles.js` para:
+1. Adicionar estilos 3D de alto contraste para as **8 novas cores** (`lime`, `cobalt`, `crimson`, `teal`, `rose`, `lemon`, `silver`, `bronze` — `RNF-007`) tanto no CSS quanto em `BALL_PARTICLE_COLORS`;
+2. Estilizar `.ball.is-hidden` (*Mystery Mode* — visual escuro/fosco com símbolo `?`, sem vazar a cor — `BR-013`);
+3. Adicionar modos de densidade adaptativa no tabuleiro (`#board[data-density="standard" | "compact" | "ultra"]` — `ADR-006`) acomodando `14` a `16` tubos centrados em retrato mobile sem scroll (`RNF-003`);
+4. Adicionar no HUD superior os elementos discretos para sub-fase (`#level-stage`, ex.: `1/2`, `2/3`) e badges de modo/modificador (`#badge-ultra`, `#badge-mystery`, `#badge-single-empty`, ocultos via `hidden` quando inativos).
 
 **Antes de continuar:**
 
-1. Ler `AGENTS.md`, `PRODUCT_SPEC.md` (`BR-011` a `BR-016`) e `IMPLEMENTATION_PLAN.md` (`TASK-011`).
-2. Confirmar com o usuário (ou manter padrão documentado de probabilidades independentes, sinalizando claramente) a combinação dos modificadores de 40% no modo padrão infinito.
-3. Validar todas as 26+ partidas fixas via solver Node, testar distribuição estatística do sorteio infinito (ex.: 10.000 amostras), testar migração de JSON v1.0 no `localStorage`, e rodar `npx tsc -p jsconfig.json --noEmit` + `npm run build`.
+1. Ler `AGENTS.md`, `PRODUCT_SPEC.md` (`BR-011`, `BR-013`, `BR-016`), `ARCHITECTURE.md` (`ADR-006`) e `IMPLEMENTATION_PLAN.md` (`TASK-012`).
+2. Manter todas as transições/animações restritas a `transform` e `opacity` (`RNF-001`).
+3. Validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` antes de marcar a `TASK-012` como concluída.
 
 ## Decisões / Confirmações Pendentes
 
