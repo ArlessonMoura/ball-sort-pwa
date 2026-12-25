@@ -1,5 +1,26 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-010 (Gerador Procedural Determinístico)
+
+### Contexto
+
+Implementação do gerador procedural puro (`src/game/generator.js`) seguindo a `ADR-004` para garantir solucionabilidade matemática e desempenho ultrarrápido mesmo em tabuleiros **Ultra** (`14+` tubos / `12+` cores).
+
+### Alterações
+
+- Criado `src/game/generator.js` com `// @ts-check`, tipagem JSDoc completa e zero acesso a DOM, `window` ou `localStorage`.
+- Exportados `createSeededRng` (`mulberry32`), `isReverseLegalMove`, `buildMysteryMasks`, `generateLevel`, `generateStandardInfiniteLevel` e `generateUltraLevel`.
+- Embaralhamento reverso ponderado que respeita exatamente a condição inversa de `canMove` (`src.length === 1 || src[topo] === src[abaixo]`), normaliza tubos vazios ao final e comprova a solução por replay direto antes de retornar.
+
+### Resultado
+
+`TASK-010` concluída e validada em 300 seeds (`ALL_GENERATOR_TESTS_PASSED`: 100/100 padrão em `0.26 ms` méd. e 200/200 Ultra em `0.77 ms` méd., máx `9.05 ms` — bem abaixo de `100 ms` da `RNF-006`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (12.41 kB gzip).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-009 (Expansão de Cores e Mystery Mode em `state.js`)
 
 ### Contexto
