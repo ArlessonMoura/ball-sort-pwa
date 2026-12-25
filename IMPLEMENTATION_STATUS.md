@@ -2,14 +2,14 @@
 
 ## Estado Geral
 
-Em desenvolvimento. Fase 01, Fase 02 e Fase 03 (`TASK-001` a `TASK-007`) concluídas e validadas; pronto para iniciar a **TASK-008** (tarefa final).
+Concluído (MVP planejado). Todas as tarefas do plano inicial (**TASK-001** a **TASK-008**) foram implementadas e validadas com `tsc --noEmit` e build PWA.
 
 ## Progresso
 
-- **Fase atual:** 04 - Integração, Polimento e Validação Final
-- **Etapa atual:** 04.01 - Orquestração e Acabamento
-- **Última tarefa concluída:** TASK-007
-- **Tarefa atual:** TASK-008
+- **Fase atual:** 04 - Integração, Polimento e Validação Final (concluída)
+- **Etapa atual:** 04.01 - Orquestração e Acabamento (concluída)
+- **Última tarefa concluída:** TASK-008
+- **Tarefa atual:** Nenhuma (aguardando validação manual em dispositivo Android / próximas melhorias)
 
 ## Tarefas Concluídas
 
@@ -20,10 +20,11 @@ Em desenvolvimento. Fase 01, Fase 02 e Fase 03 (`TASK-001` a `TASK-007`) conclu�
 - [x] TASK-005 — Motor de animação WAAPI (`animator.js`)
 - [x] TASK-006 — Sintetizador Web Audio e Háptico (`audio.js`)
 - [x] TASK-007 — Efeito de partículas de conclusão (`particles.js`)
+- [x] TASK-008 — Orquestração principal (`main.js`) e Modal de Vitória
 
 ## Tarefas Pendentes
 
-- [ ] TASK-008 — Orquestração principal (`main.js`) e Modal de Vitória
+Nenhuma tarefa pendente no escopo de `TASK-001` a `TASK-008`.
 
 ## Arquivos Criados
 
@@ -51,27 +52,23 @@ Em desenvolvimento. Fase 01, Fase 02 e Fase 03 (`TASK-001` a `TASK-007`) conclu�
 
 ## Validação
 
-- `node` mock DOM & GPU-only checks (`TASK-007`): aprovado (`ALL_PARTICLES_TESTS_PASSED` — apenas `transform`/`opacity`, posicionamento exato no topo do tubo, limpeza completa de todos os 5 overlays e 46 partículas do DOM após `burstAtPoint`, `burstAtTube` e `burstVictory`).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros.
-- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, `workbox-9c191d2f.js`, 7 entradas em precache / 15.34 KiB).
+- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, `workbox-9c191d2f.js`, 7 entradas em precache / 39.10 KiB).
+  - `dist/index.html`: 5.42 kB (1.52 kB gzip)
+  - `dist/assets/index-BpvvZs3t.css`: 12.32 kB (3.43 kB gzip)
+  - `dist/assets/index-BaaChvgW.js`: 21.75 kB (7.19 kB gzip)
+  - **Total HTML + CSS + JS:** 39.49 kB raw / **12.14 kB gzip** (`RNF-005`: < 100 KB gzip).
 
 ## HANDOFF — Ponto de Retomada
 
 **Próxima ação concreta:**
-Executar a **TASK-008**: concluir a orquestração em `src/main.js` e adicionar o Modal de Vitória em `index.html` e `src/style.css`, integrando `state.js`, `levels.js`, `animator.js`, `audio.js` e `particles.js` para fechar o fluxo completo jogável (`BR-001` a `BR-010`, `RF-001` a `RF-009`).
+Realizar validação manual no navegador e em dispositivo Android (`npm run preview` ou deploy HTTPS): instalar como PWA, testar modo offline, confirmar bloqueio de gestos/scroll, resposta tátil/áudio após primeiro toque, animações em 60fps e fluxo completo das 12 fases.
 
-**Antes de continuar:**
+**Itens opcionais de manutenção identificados (fora do escopo de `TASK-001`–`TASK-008`):**
 
-1. Ler `AGENTS.md`, `IMPLEMENTATION_STATUS.md`, `IMPLEMENTATION_PLAN.md` e `PRODUCT_SPEC.md`.
-2. Garantir bloqueio de entrada durante animações (`BR-010` via `setAnimating` + `try/finally`) para evitar condições de corrida em toques rápidos.
-3. Conectar: seleção/desseleção/redirecionamento com tremor sutil no tubo inválido, transferência parabólica (`animateTransfer`), destaque dourado `.is-complete` + partículas (`burstAtTube`) + som/háptico (`playTubeComplete`), Undo (`#btn-undo` desabilitado quando histórico vazio), Reset (`#btn-reset`), botão de Som (`#btn-sound` persistindo em `levels.js` via `saveAudioPreferences`) e avanço de fase persistindo `saveCurrentLevelIndex`.
-4. Validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` (conferir tamanho total gzip < 100 KB conforme `RNF-005`) antes de marcar a `TASK-008` como concluída.
+1. Renomear ` ARCHITECTURE.md` removendo o espaço inicial do nome do arquivo.
+2. Corrigir `xmlns="http://w3.org"` para `xmlns="http://www.w3.org/2000/svg"` em `public/icons/icon.svg`.
 
 ## Bloqueios
 
 Nenhum.
-
-## Observações Pendentes (fora do escopo da TASK-002)
-
-- O arquivo de arquitetura está salvo como ` ARCHITECTURE.md` (com espaço inicial no nome).
-- O atributo `xmlns` em `public/icons/icon.svg` está como `"http://w3.org"` (valor esperado para SVG: `"http://www.w3.org/2000/svg"`).

@@ -1,5 +1,39 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-008 (Orquestração Principal e Modal de Vitória)
+
+### Contexto
+
+Integração final de todas as camadas do **Ball Sort PWA** (`src/game/`, `src/juice/`, UI e Modal de Vitória), concluindo as 8 tarefas do plano inicial (`TASK-001` a `TASK-008`).
+
+### Alterações
+
+- Atualizado `index.html` com o modal de vitória acessível (`#victory-modal`, `role="dialog"`, ícone de troféu SVG inline e `#btn-next-level`).
+- Atualizado `src/style.css` com estilos glassmorphism e transições GPU-only (`transform`, `opacity`) para `.modal-overlay`, `.modal-card`, `.modal-badge` e `.modal-btn`, respeitando `prefers-reduced-motion` e `safe-area-inset-*`.
+- Implementada a orquestração completa em `src/main.js` (`// @ts-check` e JSDoc estrito):
+  - Carregamento de progresso e preferências (`loadProgress`, `configureAudio`);
+  - Renderização acessível dos tubos e esferas (`renderBoard`, `syncTubeVisualState`, `syncHud`);
+  - Fluxo completo de interação (`select`, `deselect`, `redirect` com `animateInvalidShake` + `playInvalid`, `move` com `animateTransfer` + `playLand`);
+  - Bloqueio contra condições de corrida durante animações (`BR-010` via `setAnimating` + `try/finally`);
+  - Destaque dourado `.is-complete`, `playTubeComplete` e `burstAtTube` ao completar um tubo (`RF-004`);
+  - Celebração `playVictory` + `burstVictory`, persistência imediata da próxima fase e abertura do modal de vitória (`RF-005`, `RF-008`);
+  - Controles HUD: Undo com animação reversa (`#btn-undo`), Reset (`#btn-reset`), alternância/persistência de som (`#btn-sound`) e avanço de fase (`#btn-next-level`).
+
+### Decisões
+
+- Persistir `getNextLevelIndex` imediatamente no momento da vitória para preservar o avanço mesmo se o usuário fechar o PWA antes de tocar em "Próximo nível".
+- Cancelar o timer do modal em `closeVictoryModal()` para evitar reabertura tardia após Reset ou Undo.
+- Desbloquear Web Audio no primeiro `pointerdown` (`once: true`, `passive: true`) e também em cada interação.
+
+### Resultado
+
+`TASK-008` concluída e validada com `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**12.14 kB gzip** total de HTML+CSS+JS, atendendo com folga o limite `< 100 KB gzip` de `RNF-005`, com `manifest.webmanifest`, `sw.js` e 7 entradas em precache / 39.10 KiB).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-007 (Efeito de Partículas de Conclusão)
 
 ### Contexto

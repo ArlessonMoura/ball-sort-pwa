@@ -548,6 +548,135 @@ button {
 }
 
 /* ==========================================================================
+   Victory Modal (RF-005, RNF-001)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(var(--safe-top) + 20px)
+    calc(var(--safe-right) + 20px)
+    calc(var(--safe-bottom) + 20px)
+    calc(var(--safe-left) + 20px);
+  background: rgba(7, 9, 16, 0.64);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  will-change: opacity;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+}
+
+.modal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 320px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 33, 52, 0.94) 0%,
+    rgba(16, 19, 31, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 214, 102, 0.48);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.56),
+    0 0 36px rgba(255, 196, 61, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: scale(0.9) translate3d(0, 18px, 0);
+  opacity: 0;
+  transition: transform 280ms var(--ease-snappy), opacity 220ms ease;
+  will-change: transform, opacity;
+}
+
+.modal-overlay.is-open .modal-card {
+  transform: scale(1) translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.modal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #ffe89e;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 214, 102, 0.34),
+    rgba(255, 183, 3, 0.14) 70%
+  );
+  border: 1.5px solid rgba(255, 214, 102, 0.65);
+  box-shadow: 0 0 24px rgba(255, 196, 61, 0.28);
+}
+
+.modal-badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+.modal-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.modal-subtitle {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #0f111a;
+  background: linear-gradient(135deg, #ffe28a 0%, #ffb703 100%);
+  box-shadow:
+    0 10px 24px rgba(255, 183, 3, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 140ms var(--ease-snappy), opacity 140ms ease;
+  will-change: transform, opacity;
+}
+
+.modal-btn:active {
+  transform: scale(0.96);
+  opacity: 0.92;
+}
+
+.modal-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
    Small Viewports & Reduced Motion
    ========================================================================== */
 
@@ -577,7 +706,10 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .hud-btn,
-  .tube {
+  .tube,
+  .modal-overlay,
+  .modal-card,
+  .modal-btn {
     transition-duration: 0.01ms;
   }
 }
