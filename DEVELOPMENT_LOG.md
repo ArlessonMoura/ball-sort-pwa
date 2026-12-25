@@ -1,5 +1,42 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-002 (Shell HTML e CSS Mobile Nativo)
+
+### Contexto
+
+Execução da segunda tarefa da Fase 01 para construir a casca HTML5 mobile-first, design system glassmorphism com tubos de vidro e esferas 3D nas 6 cores do domínio, e ponto de entrada mínimo para validação do build PWA.
+
+### Alterações
+
+- Criado `index.html` com viewport mobile travado (`viewport-fit=cover`, `user-scalable=no`), meta tags PWA/Android/iOS, HUD superior acessível (`#level-number`, `#btn-undo`, `#btn-reset`, `#btn-sound` com ícones SVG inline de som ligado/desligado) e contêiner `#board`.
+- Criado `src/style.css` com:
+  - Bloqueio de gestos nativos (`overscroll-behavior-y: none`, `touch-action: manipulation`, `user-select: none`, `100dvh`) e suporte a `env(safe-area-inset-*)`;
+  - Layout responsivo centrado em retrato com `clamp()` para tubos de 4 posições e telas compactas;
+  - Tubos glassmorphism (`flex-direction: column-reverse`, borda/boca 3D via `::before`, reflexo especular vertical via `::after`, estados `.is-selected` e `.is-complete` dourado);
+  - Esferas 3D com `radial-gradient` multicamada e brilho especular nas 6 cores do domínio (`cyan`, `magenta`, `amber`, `emerald`, `violet`, `coral`), suportando tanto classes (`.ball--<cor>`) quanto `[data-color="<cor>"]`;
+  - Classes utilitárias `.is-placeholder` / `.ball-placeholder` para o slot fantasma da `ADR-002`, além de `.is-selected` e `.is-flying`;
+  - Transições restritas a propriedades compostas por GPU (`transform`, `opacity`) e suporte a `prefers-reduced-motion`.
+- Criado `src/main.js` mínimo (`// @ts-check` + `import './style.css'`) apenas para permitir empacotamento Vite/PWA.
+
+### Decisões
+
+- Manter apenas o stub de importação CSS em `src/main.js` e não antecipar o modal de vitória nem lógica de jogo (escopo reservado às tarefas `TASK-003` a `TASK-008`).
+- Alternar ícone de som via `aria-pressed="true"` diretamente no CSS para manter acessibilidade e integração simples na `TASK-008`.
+
+### Resultado
+
+`TASK-002` concluída e validada com `npx tsc -p jsconfig.json --noEmit` (sem erros) e `npm run build` (total comprimido de HTML+CSS+JS ≈ 4.56 kB gzip, com `manifest.webmanifest`, `sw.js` e precache de 7 entradas).
+
+### Observações Registradas
+
+- Identificado espaço inicial no nome do arquivo ` ARCHITECTURE.md` e `xmlns="http://w3.org"` em `public/icons/icon.svg` (não alterados nesta tarefa por estarem fora do escopo da `TASK-002`).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `IMPLEMENTATION_PLAN.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-001 (Setup Inicial e PWA)
 
 ### Contexto

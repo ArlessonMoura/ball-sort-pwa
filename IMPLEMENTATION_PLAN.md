@@ -17,7 +17,7 @@
   - **Objetivo:** Criar `index.html` e `src/style.css` com bloqueio de gestos móveis, safe-areas, HUD superior (nível, desfazer, reiniciar, som) e estilos 3D/glassmorphism para tubos e esferas.
   - **Requisitos / Regras:** RF-001, RNF-001, RNF-003.
   - **Dependências:** TASK-001.
-  - **Arquivos:** `index.html`, `src/style.css`.
+  - **Arquivos:** `index.html`, `src/style.css`, `src/main.js` (stub mínimo de entrada para build).
   - **Critérios de Aceitação:** Layout responsivo centrado em retrato, sem scroll/zoom acidental no Android, tubos com reflexo de vidro e 6 cores de esferas estilizadas.
 
 ---

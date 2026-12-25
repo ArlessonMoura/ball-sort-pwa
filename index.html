@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f111a" />
+    <meta
+      name="description"
+      content="Quebra-cabeça casual de ordenação de esferas com física fluida e visual glassmorphism."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ball Sort" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <title>Ball Sort Puzzle</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="hud" aria-label="Controles do jogo">
+        <div class="hud-level" aria-live="polite">
+          <span class="hud-level-label">Nível</span>
+          <span id="level-number" class="hud-level-value">1</span>
+        </div>
+
+        <div class="hud-actions" role="group" aria-label="Ações da partida">
+          <button
+            id="btn-undo"
+            class="hud-btn"
+            type="button"
+            aria-label="Desfazer jogada"
+            title="Desfazer"
+            disabled
+          >
+            <svg
+              class="hud-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 14 4 9l5-5" />
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+            </svg>
+          </button>
+
+          <button
+            id="btn-reset"
+            class="hud-btn"
+            type="button"
+            aria-label="Reiniciar fase"
+            title="Reiniciar"
+          >
+            <svg
+              class="hud-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+
+          <button
+            id="btn-sound"
+            class="hud-btn"
+            type="button"
+            aria-label="Silenciar som"
+            aria-pressed="false"
+            title="Som"
+          >
+            <svg
+              class="hud-icon icon-sound-on"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg
+              class="hud-icon icon-sound-off"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path d="m22 9-6 6" />
+              <path d="m16 9 6 6" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="board-stage">
+        <section
+          id="board"
+          class="board"
+          aria-label="Tabuleiro com tubos de esferas"
+        ></section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
