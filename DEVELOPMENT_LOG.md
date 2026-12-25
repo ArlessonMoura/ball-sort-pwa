@@ -1,5 +1,32 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-006 (Sintetizador Web Audio e Háptico)
+
+### Contexto
+
+Implementação do módulo procedural de áudio e vibração (`src/juice/audio.js`) conforme `ADR-003`, `RF-004`, `RF-009` e `RNF-005`.
+
+### Alterações
+
+- Criado `src/juice/audio.js` com `// @ts-check`, tipagem JSDoc completa e zero assets de áudio binários.
+- Implementados efeitos sintetizados com envelope suave (sem cliques/pops): `playSelect`, `playDeselect`, `playLand`, `playInvalid`, `playTubeComplete` (arpejo brilhante) e `playVictory` (acorde arpejado).
+- Integrado `vibrate` com `HAPTIC_PATTERNS` seguros via `globalThis.navigator.vibrate`.
+- Exportados `unlockAudio`, `configureAudio`, `setSoundEnabled`, `isSoundEnabled`, `toggleSound`, `setHapticsEnabled` e `isHapticsEnabled`.
+
+### Decisões
+
+- Manter criação *lazy* do `AudioContext` apenas quando `soundEnabled` é `true`, evitando erro ou alocação desnecessária antes do gesto do usuário ou com o jogo silenciado.
+- Manter persistência fora de `audio.js` (exclusiva em `src/game/levels.js`), permitindo integração direta por `src/main.js` na `TASK-008`.
+
+### Resultado
+
+`TASK-006` concluída e validada com testes em Node/mocks (`ALL_AUDIO_TESTS_PASSED`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (build PWA válido).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-005 (Motor de Animação WAAPI)
 
 ### Contexto

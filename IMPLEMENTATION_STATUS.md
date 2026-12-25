@@ -2,14 +2,14 @@
 
 ## Estado Geral
 
-Em desenvolvimento. `TASK-001` a `TASK-005` concluídas e validadas; pronto para iniciar a **TASK-006**.
+Em desenvolvimento. `TASK-001` a `TASK-006` concluídas e validadas; pronto para iniciar a **TASK-007**.
 
 ## Progresso
 
 - **Fase atual:** 03 - Motor de "Juice" (Animações, Áudio e Partículas)
 - **Etapa atual:** 03.01 - Física Visual e Feedback Sensorial
-- **Última tarefa concluída:** TASK-005
-- **Tarefa atual:** TASK-006
+- **Última tarefa concluída:** TASK-006
+- **Tarefa atual:** TASK-007
 
 ## Tarefas Concluídas
 
@@ -18,10 +18,10 @@ Em desenvolvimento. `TASK-001` a `TASK-005` concluídas e validadas; pronto para
 - [x] TASK-003 — Implementação do estado e regras de validação (`state.js`)
 - [x] TASK-004 — Catálogo de fases e persistência (`levels.js`)
 - [x] TASK-005 — Motor de animação WAAPI (`animator.js`)
+- [x] TASK-006 — Sintetizador Web Audio e Háptico (`audio.js`)
 
 ## Tarefas Pendentes
 
-- [ ] TASK-006 — Sintetizador Web Audio e Háptico (`audio.js`)
 - [ ] TASK-007 — Efeito de partículas de conclusão (`particles.js`)
 - [ ] TASK-008 — Orquestração principal (`main.js`) e Modal de Vitória
 
@@ -46,24 +46,25 @@ Em desenvolvimento. `TASK-001` a `TASK-005` concluídas e validadas; pronto para
 - `src/game/state.js`
 - `src/game/levels.js`
 - `src/juice/animator.js`
+- `src/juice/audio.js`
 
 ## Validação
 
-- `node` mock DOM & GPU-only checks (`TASK-005`): aprovado (`ALL_ANIMATOR_TESTS_PASSED` — apenas `transform`/`opacity`, offsets estritamente crescentes, slot fantasma substituído atomicamente, limpeza de `.is-flying` e `z-index`, *squash & stretch* no pouso).
+- `node` mock AudioContext & Vibration API checks (`TASK-006`): aprovado (`ALL_AUDIO_TESTS_PASSED` — fallback sem APIs, unlock lazy, respeito ao mudo, 14/14 osciladores iniciados e parados, padrões hápticos).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros.
 - `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, `workbox-9c191d2f.js`, 7 entradas em precache / 15.34 KiB).
 
 ## HANDOFF — Ponto de Retomada
 
 **Próxima ação concreta:**
-Executar a **TASK-006**: implementar `src/juice/audio.js` com `// @ts-check`, tipagem JSDoc completa e síntese procedural via Web Audio API (`ADR-003`) para seleção, pouso, erro suave, tubo completo e vitória, integrado ao `navigator.vibrate` (háptico) e controle de mudo respeitando preferências salvas (`RF-004`, `RF-009`, `RNF-005`).
+Executar a **TASK-007**: implementar `src/juice/particles.js` com `// @ts-check`, tipagem JSDoc completa e explosão leve de partículas brilhantes ao completar um tubo (4 cores iguais) e na vitória da fase (`RF-004`, `RF-005`, `RNF-001`).
 
 **Antes de continuar:**
 
-1. Ler `AGENTS.md`, `IMPLEMENTATION_STATUS.md`, `IMPLEMENTATION_PLAN.md` e ` ARCHITECTURE.md` (`ADR-003`).
-2. Garantir inicialização/desbloqueio *lazy* do `AudioContext` após primeiro gesto do usuário (sem erro antes da interação ou em ambientes sem suporte a Web Audio / Vibration API).
-3. Integrar compatibilidade limpa com as preferências `soundEnabled` e `hapticsEnabled` de `src/game/levels.js` (expondo setters/getters e métodos de disparo).
-4. Validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` antes de marcar a `TASK-006` como concluída.
+1. Ler `AGENTS.md`, `IMPLEMENTATION_STATUS.md` e `IMPLEMENTATION_PLAN.md`.
+2. Garantir que todas as animações de partículas usem apenas propriedades compostas por GPU (`transform`, `opacity` — `RNF-001`) e respeitem `prefers-reduced-motion`.
+3. Garantir que os nós de partículas sejam posicionados na coordenada exata do tubo completado (ou centro do tabuleiro na vitória) e **removidos do DOM** automaticamente após o término da animação.
+4. Validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` antes de marcar a `TASK-007` como concluída.
 
 ## Bloqueios
 
