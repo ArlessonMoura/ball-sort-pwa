@@ -1,5 +1,88 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Conclusão da TASK-005 (Motor de Animação WAAPI)
+
+### Contexto
+
+Implementação do primeiro módulo sensorial da Fase 03 (`src/juice/animator.js`), seguindo a `ADR-002` (slot fantasma) e o requisito `RNF-001` (propriedades exclusivas de GPU).
+
+### Alterações
+
+- Criado `src/juice/animator.js` com `// @ts-check`, tipagem JSDoc completa e `DEFAULT_DURATIONS`.
+- Implementadas as funções assíncronas (`Promise<void>`):
+  - `animateSelect`: elevação suave com leve estiramento e manutenção de `.is-selected`;
+  - `animateDeselect`: retorno ao repouso com compressão sutil;
+  - `animateTransfer`: medição da posição visual e base, inserção de slot fantasma `.ball.is-placeholder` no tubo de destino, elevação de `z-index` no tubo de origem durante o voo, trajetória parabólica amostrada sobre as bordas de ambos os tubos, *squash & stretch* no pouso e troca atômica via `replaceChild` no `finally`;
+  - `animateInvalidShake`: tremor horizontal amortecido em GPU.
+
+### Decisões
+
+- Elevar temporariamente `fromTubeEl.style.zIndex = '40'` durante `animateTransfer` porque `.tube` cria um *stacking context* via `backdrop-filter`/`will-change: transform`.
+- Tratar `AbortError` em `animation.finished`, fallback para ausência de `element.animate` e respeito a `prefers-reduced-motion: reduce`.
+
+### Resultado
+
+`TASK-005` concluída e validada com testes em Node/mock DOM (`ALL_ANIMATOR_TESTS_PASSED`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (build PWA válido).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
+## 2026-12-24 — Conclusão da TASK-004 (Catálogo de Fases e Persistência)
+
+### Contexto
+
+Conclusão da Fase 02 com a criação do catálogo inicial progressivo (`src/game/levels.js`) e persistência local de progresso/preferências (`RF-008`).
+
+### Alterações
+
+- Criado `src/game/levels.js` com `// @ts-check`, tipagem JSDoc completa (`LevelDefinition`, `PlayerProgress`, `AudioPreferencesPatch`), reaproveitando constantes e validadores de `src/game/state.js`.
+- Definidas 12 fases progressivas em `LEVELS` (de 2 cores / 3 tubos até 6 cores / 8 tubos), todas validadas quanto à contagem exata de 4 esferas por cor e verificadas como solucionáveis por solver DFS.
+- Exportadas funções de catálogo (`getLevelCount`, `clampLevelIndex`, `getNextLevelIndex`, `getLevel`, `isValidLevelDefinition`) e persistência segura via `globalThis.localStorage` (`loadProgress`, `saveProgress`, `loadCurrentLevelIndex`, `saveCurrentLevelIndex`, `saveAudioPreferences`).
+
+### Decisões
+
+- Incluir 12 fases (acima do mínimo de 10) cobrindo todas as 6 cores do domínio, iniciando com uma fase introdutória de 6 jogadas e progredindo até fases de 6 cores com 25–31 jogadas.
+- Proteger o acesso a `globalThis.localStorage` com `try/catch` e normalização defensiva para não falhar em modo privado, JSON corrompido ou execução fora do navegador, sem acessar `document` ou `window`.
+- Ciclar `getNextLevelIndex` para `0` após a última fase para permitir replay contínuo.
+
+### Resultado
+
+`TASK-004` concluída e validada com solver/testes em Node (`ALL_LEVELS_TESTS_PASSED`, 12/12 fases solucionáveis), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (build PWA válido).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
+## 2026-12-24 — Conclusão da TASK-003 (Estado e Regras de Validação)
+
+### Contexto
+
+Implementação do motor lógico puro da Fase 02 (`src/game/state.js`) sem acoplamento com DOM, `document`, `window` ou `localStorage`.
+
+### Alterações
+
+- Criado `src/game/state.js` com `// @ts-check` e tipagem JSDoc estrita cobrindo `BallColor`, `Tube`, `Move`, `GameState` e a união discriminada `InteractionResult`.
+- Exportadas constantes imutáveis (`TUBE_CAPACITY = 4`, `BALL_COLORS`) e funções puras: `isBallColor`, `isValidTubeIndex`, `getTopBall`, `isTubeComplete`, `isLevelWon`, `canMove`, `createInitialState`, `applyMove`, `resolveTubeInteraction`, `canUndo`, `getLastMove`, `undoMove`, `resetLevel` e `setAnimating`.
+- Garantida imutabilidade via clonagem defensiva e `Object.freeze` em tubos, histórico e snapshots de estado.
+
+### Decisões
+
+- Modelar `resolveTubeInteraction` como função pura retornando uma união discriminada (`ignored`, `select`, `deselect`, `redirect`, `move`) para facilitar a orquestração assíncrona das animações WAAPI na `TASK-008`.
+- Modelar `isAnimating` no próprio `GameState` (`BR-010`) e exigir pelo menos um tubo preenchido em `isLevelWon` para evitar falso positivo em tabuleiros vazios.
+- Manter `undoMove` retornando `GameState` e expor `getLastMove` separadamente para inspeção prévia da jogada desfeita.
+
+### Resultado
+
+`TASK-003` concluída e validada com testes de fumaça em Node cobrindo `BR-001` a `BR-010` (`ALL_STATE_TESTS_PASSED`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (build PWA válido).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-002 (Shell HTML e CSS Mobile Nativo)
 
 ### Contexto

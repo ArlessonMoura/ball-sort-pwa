@@ -2,25 +2,25 @@
 
 ## Estado Geral
 
-Em desenvolvimento. Fase 01 (`TASK-001` e `TASK-002`) concluída e validada; pronto para iniciar a **TASK-003**.
+Em desenvolvimento. `TASK-001` a `TASK-005` concluídas e validadas; pronto para iniciar a **TASK-006**.
 
 ## Progresso
 
-- **Fase atual:** 02 - Motor Lógico e Fases
-- **Etapa atual:** 02.01 - Estado, Regras e Fases
-- **Última tarefa concluída:** TASK-002
-- **Tarefa atual:** TASK-003
+- **Fase atual:** 03 - Motor de "Juice" (Animações, Áudio e Partículas)
+- **Etapa atual:** 03.01 - Física Visual e Feedback Sensorial
+- **Última tarefa concluída:** TASK-005
+- **Tarefa atual:** TASK-006
 
 ## Tarefas Concluídas
 
 - [x] TASK-001 — Inicialização do projeto e configuração PWA
 - [x] TASK-002 — Shell HTML e CSS Mobile Nativo (Glassmorphism)
+- [x] TASK-003 — Implementação do estado e regras de validação (`state.js`)
+- [x] TASK-004 — Catálogo de fases e persistência (`levels.js`)
+- [x] TASK-005 — Motor de animação WAAPI (`animator.js`)
 
 ## Tarefas Pendentes
 
-- [ ] TASK-003 — Implementação do estado e regras de validação (`state.js`)
-- [ ] TASK-004 — Catálogo de fases e persistência (`levels.js`)
-- [ ] TASK-005 — Motor de animação WAAPI (`animator.js`)
 - [ ] TASK-006 — Sintetizador Web Audio e Háptico (`audio.js`)
 - [ ] TASK-007 — Efeito de partículas de conclusão (`particles.js`)
 - [ ] TASK-008 — Orquestração principal (`main.js`) e Modal de Vitória
@@ -43,22 +43,27 @@ Em desenvolvimento. Fase 01 (`TASK-001` e `TASK-002`) concluída e validada; pro
 - `index.html`
 - `src/style.css`
 - `src/main.js`
+- `src/game/state.js`
+- `src/game/levels.js`
+- `src/juice/animator.js`
 
 ## Validação
 
+- `node` mock DOM & GPU-only checks (`TASK-005`): aprovado (`ALL_ANIMATOR_TESTS_PASSED` — apenas `transform`/`opacity`, offsets estritamente crescentes, slot fantasma substituído atomicamente, limpeza de `.is-flying` e `z-index`, *squash & stretch* no pouso).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros.
-- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, `workbox-9c191d2f.js`, `index.html` 1.18 kB gzip, CSS 2.98 kB gzip e JS 0.40 kB gzip; 7 entradas em precache / 15.34 KiB).
+- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, `workbox-9c191d2f.js`, 7 entradas em precache / 15.34 KiB).
 
 ## HANDOFF — Ponto de Retomada
 
 **Próxima ação concreta:**
-Executar a **TASK-003**: implementar `src/game/state.js` com `// @ts-check`, tipagem JSDoc completa, estrutura de estado imutável/pura, validação de movimentos, verificação de tubo completo, detecção de vitória da fase, Undo (LIFO) e Reset (`BR-001` a `BR-010`, `RF-005`, `RF-006`, `RF-007`), sem qualquer acesso a DOM, `document` ou `window`.
+Executar a **TASK-006**: implementar `src/juice/audio.js` com `// @ts-check`, tipagem JSDoc completa e síntese procedural via Web Audio API (`ADR-003`) para seleção, pouso, erro suave, tubo completo e vitória, integrado ao `navigator.vibrate` (háptico) e controle de mudo respeitando preferências salvas (`RF-004`, `RF-009`, `RNF-005`).
 
 **Antes de continuar:**
 
-1. Ler `AGENTS.md`, `IMPLEMENTATION_STATUS.md` e `IMPLEMENTATION_PLAN.md`.
-2. Conferir as regras `BR-001` a `BR-010` em `PRODUCT_SPEC.md` e os critérios da `TASK-003` em `IMPLEMENTATION_PLAN.md`.
-3. Garantir que `src/game/state.js` seja 100% puro e validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` antes de marcar a `TASK-003` como concluída.
+1. Ler `AGENTS.md`, `IMPLEMENTATION_STATUS.md`, `IMPLEMENTATION_PLAN.md` e ` ARCHITECTURE.md` (`ADR-003`).
+2. Garantir inicialização/desbloqueio *lazy* do `AudioContext` após primeiro gesto do usuário (sem erro antes da interação ou em ambientes sem suporte a Web Audio / Vibration API).
+3. Integrar compatibilidade limpa com as preferências `soundEnabled` e `hapticsEnabled` de `src/game/levels.js` (expondo setters/getters e métodos de disparo).
+4. Validar `npx tsc -p jsconfig.json --noEmit` e `npm run build` antes de marcar a `TASK-006` como concluída.
 
 ## Bloqueios
 
