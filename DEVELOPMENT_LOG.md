@@ -1,5 +1,34 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 — Planejamento v2.0: Tutorial Invisível, Geração Procedural Infinita e Nível Ultra
+
+### Contexto
+
+Redefinição de escopo solicitada para evoluir o **Ball Sort PWA** de 12 fases fixas (v1.0) para uma curva de progressão com tutorial invisível, geração procedural infinita, mecânicas restritivas (*Mystery Mode* e apenas 1 tubo livre) e **Nível Ultra** (`14+` tubos / `12+` cores).
+
+### Alterações Documentais
+
+- `PRODUCT_SPEC.md`: adicionada seção completa de progressão em 4 faixas (Níveis 1–4 com 2 games cada = 8; Níveis 5–10 com 3 games cada = 18; Níveis 11–12 de fluxo + ciclo procedural infinito com 20% Ultra / 40% bolas ocultas / 40% 1 tubo livre) e formalizadas as novas regras de negócio `BR-011` a `BR-016`.
+- `REQUIREMENTS.md`: atualizados status dos requisitos existentes e adicionados `RF-010` a `RF-014`, `RNF-006` e `RNF-007`.
+- `ARCHITECTURE.md`: adicionadas `ADR-004` (geração procedural determinística via embaralhamento reverso semeado), `ADR-005` (modelagem pura de *Mystery Mode* via `hiddenMasks` + `revealedInSource`) e `ADR-006` (densidade adaptativa para `14+` tubos no mobile retrato), além de previsto `src/game/generator.js` na árvore do repositório.
+- `IMPLEMENTATION_PLAN.md`: adicionada a **Fase 05 (v2.0)** com as tarefas `TASK-009` a `TASK-013`, mantendo `TASK-001` a `TASK-008` concluídas.
+- `IMPLEMENTATION_STATUS.md`: atualizado para diferenciar claramente o código vigente (v1.0) do escopo planejado (v2.0) e apontar o `HANDOFF` para `TASK-009`.
+
+### Decisões e Observações
+
+- Não foi alterado código em `src/` nesta rodada (solicitação exclusivamente documental).
+- Registrada explicitamente a hipótese de independência entre os modificadores de 40% (bolas ocultas e 1 tubo livre) no ciclo infinito, sinalizada para confirmação antes da `TASK-011`.
+- Registrada a necessidade de expandir `BALL_COLORS` de 6 para `12–14` cores distintas para suportar o Nível Ultra (`14+` tubos / `12+` cores).
+
+### Documentos afetados
+
+- `PRODUCT_SPEC.md`
+- `REQUIREMENTS.md`
+- `ARCHITECTURE.md`
+- `IMPLEMENTATION_PLAN.md`
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Correção do namespace SVG em `public/icons/icon.svg`
 
 ### Contexto
