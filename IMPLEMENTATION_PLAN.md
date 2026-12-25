@@ -119,16 +119,16 @@
 
 ### Etapa 05.03 — Interface Adaptativa e Integração Final v2.0
 
-- **TASK-012: Paleta visual `12+` cores, esferas ocultas, densidade Ultra e badges no HUD** *(Pendente)*
+- **TASK-012: Paleta visual `12+` cores, esferas ocultas, densidade Ultra e badges no HUD** *(Concluída)*
   - **Objetivo:** Atualizar `index.html` e `src/style.css` com estilos 3D para todas as novas cores (`12–14` cores de alto contraste), visual `.ball.is-hidden` (sem vazar cor), modos de densidade adaptativa (`data-density="standard" | "compact" | "ultra"` para `14+` tubos sem scroll em retrato) e indicadores de progresso/modificadores no HUD (`1/2`, `2/3`, `ULTRA`, `Mistério`, `1 Tubo`).
   - **Requisitos / Regras:** BR-011, BR-013, BR-016, RF-010, RF-012, RF-013, RNF-001, RNF-003, RNF-007.
   - **Dependências:** TASK-002, TASK-009.
   - **Arquivos:** `index.html`, `src/style.css`, `src/juice/particles.js` (novas cores na paleta de partículas).
   - **Critérios de Aceitação:** Tabuleiro com 14–16 tubos cabe centrado em retrato mobile sem scroll; esferas ocultas são claramente distinguíveis sem expor a cor; animações/transições permanecem restritas a `transform` e `opacity`.
 
-- **TASK-013: Orquestração v2.0 em `main.js` e validação final** *(Pendente)*
+- **TASK-013: Orquestração v2.0 em `main.js` e validação final** *(Concluída)*
   - **Objetivo:** Integrar a campanha em sub-fases, geração procedural infinita, revelação visual/sonora de bolas ocultas (sem vazar cor em `aria-label` enquanto mascarada), Undo/Reset determinísticos e badges `ULTRA`/modificadores.
   - **Requisitos / Regras:** BR-001 a BR-016, RF-001 a RF-014, RNF-001 a RNF-007.
   - **Dependências:** TASK-008, TASK-009, TASK-010, TASK-011, TASK-012.
-  - **Arquivos:** `src/main.js`, `src/juice/animator.js` (opcional: micro-flip/pop de revelação se aplicável), `src/juice/particles.js`.
+  - **Arquivos:** `src/main.js`, `src/juice/animator.js`, `src/juice/particles.js`.
   - **Critérios de Aceitação:** Fluxo completo validado (tutorial 1–4, fixação 5–10, transição 11–12, infinito procedural, Ultra 14+ tubos e *Mystery Mode*), `npx tsc -p jsconfig.json --noEmit` sem erros e `npm run build` abaixo de `100 KB gzip`.

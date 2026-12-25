@@ -23,8 +23,16 @@
     <div id="app" class="app-shell">
       <header class="hud" aria-label="Controles do jogo">
         <div class="hud-level" aria-live="polite">
-          <span class="hud-level-label">Nível</span>
-          <span id="level-number" class="hud-level-value">1</span>
+          <div class="hud-level-row">
+            <span class="hud-level-label">Nível</span>
+            <span id="level-number" class="hud-level-value">1</span>
+            <span id="level-stage" class="hud-stage-pill" hidden>1/2</span>
+          </div>
+          <div class="hud-badges" aria-label="Modificadores da partida">
+            <span id="badge-ultra" class="hud-badge hud-badge--ultra" hidden>ULTRA</span>
+            <span id="badge-mystery" class="hud-badge hud-badge--mystery" hidden>? Mistério</span>
+            <span id="badge-single-empty" class="hud-badge hud-badge--single" hidden>1 Tubo</span>
+          </div>
         </div>
 
         <div class="hud-actions" role="group" aria-label="Ações da partida">

@@ -48,7 +48,7 @@ export const GOLD_COLORS = Object.freeze([
 ]);
 
 /**
- * Cores de destaque correspondentes às 6 esferas do domínio.
+ * Cores de destaque correspondentes às 14 esferas do domínio (`BALL_COLORS`).
  * @type {Readonly<Record<string, string>>}
  */
 export const BALL_PARTICLE_COLORS = Object.freeze({
@@ -58,6 +58,14 @@ export const BALL_PARTICLE_COLORS = Object.freeze({
   emerald: '#34d399',
   violet: '#a78bfa',
   coral: '#ff7f5e',
+  lime: '#a3e635',
+  cobalt: '#60a5fa',
+  crimson: '#f87171',
+  teal: '#2dd4bf',
+  rose: '#f9a8d4',
+  lemon: '#fde047',
+  silver: '#e2e8f0',
+  bronze: '#d97706',
 });
 
 /**

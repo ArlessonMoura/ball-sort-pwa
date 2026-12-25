@@ -1,5 +1,60 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-25 — Conclusão da TASK-013 (Orquestração v2.0 em main.js e Validação Final)
+
+### Contexto
+
+Integração final da versão v2.0 em `src/main.js`, conectando a campanha em sub-fases (tutorial invisível Níveis 1–10, transição 11–12), a geração procedural infinita, o mascaramento e revelação de esferas ocultas (*Mystery Mode* — BR-013, RNF-007), densidade adaptativa do tabuleiro (`data-density="standard" | "compact" | "ultra"`) e os badges no HUD.
+
+### Alterações
+
+- Atualizado `src/main.js` para:
+  - Importar e utilizar `loadProgress`, `resolveStageDescriptor`, `advanceProgress` e `saveProgress` de `src/game/levels.js`;
+  - Renderizar esferas ocultas com a classe `.ball.is-hidden` sem vazar a cor em `dataset.color` ou em `aria-label` (`BR-013`, `RNF-007`);
+  - Revelar automaticamente esferas expostas ao mover a esfera do topo e re-ocultar corretamente no Undo e Reset (`BR-008`, `BR-009`, `BR-013`);
+  - Aplicar densidade adaptativa no elemento `#board` via atributo `data-density="standard" | "compact" | "ultra"` conforme o número de tubos (`<= 8`: `standard`, `9..12`: `compact`, `>= 13`: `ultra` — `ADR-006`);
+  - Atualizar o indicador de sub-fases (`#level-stage` com `1/2`, `2/3` nos Níveis 1–10; oculto em 11+) e os badges no HUD (`#badge-ultra`, `#badge-mystery`, `#badge-single-empty`);
+  - Adaptar os textos do Modal de Vitória e do botão de avanço conforme a sub-fase ou Nível Ultra concluído.
+
+### Resultado
+
+- `TASK-013` e desenvolvimento v2.0 finalizados com sucesso.
+- Validação estática: `npx tsc -p jsconfig.json --noEmit` aprovado sem erros (0 erros).
+- Build de produção: `npm run build` aprovado sem erros (**16.40 kB gzip** total de HTML+CSS+JS, abaixo do limite de 100 KB da `RNF-005`).
+
+### Documentos afetados
+
+- `src/main.js`
+- `IMPLEMENTATION_STATUS.md`
+- `IMPLEMENTATION_PLAN.md`
+- `DEVELOPMENT_LOG.md`
+
+
+## 2026-12-24 — Conclusão da TASK-012 (Paleta 14 Cores, Mystery Mode, Densidade Ultra e Badges)
+
+### Contexto
+
+Adaptação visual da interface e das partículas para suportar o **Nível Ultra** (`14+` tubos / `12+` cores), **bolas ocultas (*Mystery Mode*)** e indicadores de sub-fase/modificadores (`ADR-006`, `RNF-003`, `RNF-007`).
+
+### Alterações
+
+- Atualizado `index.html` com `#level-stage` (`1/2`, `2/3`) e badges ocultáveis `#badge-ultra`, `#badge-mystery` e `#badge-single-empty` no HUD superior.
+- Atualizado `src/style.css` com:
+  - Tokens e gradientes 3D de alto contraste para as **8 novas cores** (`lime`, `cobalt`, `crimson`, `teal`, `rose`, `lemon`, `silver`, `bronze`);
+  - Estilo `.ball.is-hidden` fosco escuro com `?` centralizado sem vazar a cor real;
+  - Modos de densidade `.board[data-density="compact"]` e `.board[data-density="ultra"]` (incluindo ajuste para telas com altura `<= 660px`);
+  - Estilos dos pills `.hud-stage-pill` e `.hud-badge--ultra/mystery/single`.
+- Atualizado `BALL_PARTICLE_COLORS` em `src/juice/particles.js` com todas as 14 cores do domínio.
+
+### Resultado
+
+`TASK-012` concluída e validada com `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**14.23 kB gzip** total de HTML+CSS+JS, 7 entradas / 49.50 KiB em precache).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-24 — Conclusão da TASK-011 (Campanha 1–12, Ciclo Infinito e Persistência v2)
 
 ### Contexto

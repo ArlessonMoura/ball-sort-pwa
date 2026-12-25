@@ -1,7 +1,7 @@
 // @ts-check
 
 /**
- * @fileoverview Orquestração principal do Ball Sort PWA.
+ * @fileoverview Orquestração principal do Ball Sort PWA v2.0.
  * Ponte exclusiva entre eventos DOM, motor lógico (`src/game/`) e
  * efeitos sensoriais (`src/juice/`).
  */
@@ -12,6 +12,7 @@ import {
   createInitialState,
   getLastMove,
   getTopBall,
+  isBallHidden,
   isTubeComplete,
   resetLevel,
   resolveTubeInteraction,
@@ -19,12 +20,11 @@ import {
   undoMove,
 } from './game/state.js';
 import {
-  getLevel,
-  getLevelCount,
-  getNextLevelIndex,
+  advanceProgress,
   loadProgress,
+  resolveStageDescriptor,
   saveAudioPreferences,
-  saveCurrentLevelIndex,
+  saveProgress,
 } from './game/levels.js';
 import {
   animateDeselect,
@@ -48,6 +48,8 @@ import { burstAtTube, burstVictory } from './juice/particles.js';
 /**
  * @typedef {import('./game/state.js').BallColor} BallColor
  * @typedef {import('./game/state.js').GameState} GameState
+ * @typedef {import('./game/levels.js').PlayerProgress} PlayerProgress
+ * @typedef {import('./game/levels.js').StageDescriptor} StageDescriptor
  */
 
 /**
@@ -68,6 +70,14 @@ function requireElement(id) {
 const boardEl = requireElement('board');
 /** @type {HTMLElement} */
 const levelNumberEl = requireElement('level-number');
+/** @type {HTMLElement} */
+const levelStageEl = requireElement('level-stage');
+/** @type {HTMLElement} */
+const badgeUltraEl = requireElement('badge-ultra');
+/** @type {HTMLElement} */
+const badgeMysteryEl = requireElement('badge-mystery');
+/** @type {HTMLElement} */
+const badgeSingleEmptyEl = requireElement('badge-single-empty');
 /** @type {HTMLButtonElement} */
 const undoBtn = requireElement('btn-undo');
 /** @type {HTMLButtonElement} */
@@ -81,8 +91,18 @@ const victorySubtitleEl = requireElement('victory-subtitle');
 /** @type {HTMLButtonElement} */
 const nextLevelBtn = requireElement('btn-next-level');
 
+/** @type {PlayerProgress} */
+let currentProgress = loadProgress();
+
+/** @type {StageDescriptor} */
+let currentDescriptor = resolveStageDescriptor(currentProgress);
+
 /** @type {GameState} */
-let state = createInitialState(getLevel(0).tubes, 0);
+let state = createInitialState(
+  currentDescriptor.tubes,
+  currentDescriptor.levelIndex,
+  currentDescriptor.hiddenMasks
+);
 
 /** @type {HTMLButtonElement[]} */
 let tubeEls = [];
@@ -113,7 +133,41 @@ function getTopBallElement(tubeEl) {
 }
 
 /**
- * Gera uma descrição acessível para leitores de tela.
+ * Cria um elemento DOM de esfera estilizada (respeitando BR-013 / RNF-007 para esferas ocultas).
+ * @param {BallColor} color
+ * @param {boolean} [isHidden=false]
+ * @returns {HTMLSpanElement}
+ */
+function createBallElement(color, isHidden = false) {
+  const ballEl = document.createElement('span');
+  if (isHidden) {
+    ballEl.className = 'ball is-hidden';
+  } else {
+    ballEl.className = `ball ball--${color}`;
+    ballEl.dataset.color = color;
+  }
+  ballEl.setAttribute('aria-hidden', 'true');
+  return ballEl;
+}
+
+/**
+ * Atualiza o aspecto visual de uma esfera existente (oculta vs revelada).
+ * @param {HTMLElement} ballEl
+ * @param {BallColor} color
+ * @param {boolean} isHidden
+ */
+function syncBallElement(ballEl, color, isHidden) {
+  if (isHidden) {
+    ballEl.className = 'ball is-hidden';
+    delete ballEl.dataset.color;
+  } else {
+    ballEl.className = `ball ball--${color}`;
+    ballEl.dataset.color = color;
+  }
+}
+
+/**
+ * Gera uma descrição acessível para leitores de tela sem vazar cores ocultas (BR-013, RNF-007).
  * @param {number} index
  * @returns {string}
  */
@@ -125,7 +179,7 @@ function buildTubeAriaLabel(index) {
     return `Tubo ${number}: vazio`;
   }
 
-  if (isTubeComplete(tube)) {
+  if (isTubeComplete(tube, state.hiddenMasks[index])) {
     return `Tubo ${number}: completo com 4 esferas ${tube[0]}`;
   }
 
@@ -134,7 +188,7 @@ function buildTubeAriaLabel(index) {
 }
 
 /**
- * Atualiza classes visuais e atributos ARIA de um único tubo.
+ * Atualiza classes visuais, visibilidade das esferas e atributos ARIA de um único tubo.
  * @param {number} index
  */
 function syncTubeVisualState(index) {
@@ -145,19 +199,39 @@ function syncTubeVisualState(index) {
   }
 
   const selected = state.selectedTube === index;
-  const complete = isTubeComplete(tube);
+  const complete = isTubeComplete(tube, state.hiddenMasks[index]);
 
   tubeEl.classList.toggle('is-selected', selected);
   tubeEl.classList.toggle('is-complete', complete);
   tubeEl.setAttribute('aria-selected', selected ? 'true' : 'false');
   tubeEl.setAttribute('aria-label', buildTubeAriaLabel(index));
+
+  const ballEls = tubeEl.querySelectorAll('.ball:not(.is-placeholder)');
+  for (let j = 0; j < ballEls.length && j < tube.length; j += 1) {
+    const ballEl = /** @type {HTMLElement} */ (ballEls[j]);
+    const color = tube[j];
+    const hidden = isBallHidden(state, index, j);
+    syncBallElement(ballEl, color, hidden);
+  }
 }
 
 /**
- * Atualiza os controles do HUD conforme o estado atual (RF-006).
+ * Atualiza os controles do HUD e os badges do nível atual (RF-006, RF-010, RF-013).
  */
 function syncHud() {
-  levelNumberEl.textContent = String(state.levelIndex + 1);
+  levelNumberEl.textContent = String(currentDescriptor.levelNumber);
+
+  if (currentDescriptor.stageCount > 1) {
+    levelStageEl.hidden = false;
+    levelStageEl.textContent = `${currentDescriptor.stageIndex + 1}/${currentDescriptor.stageCount}`;
+  } else {
+    levelStageEl.hidden = true;
+  }
+
+  badgeUltraEl.hidden = currentDescriptor.mode !== 'ultra';
+  badgeMysteryEl.hidden = !currentDescriptor.mystery;
+  badgeSingleEmptyEl.hidden = !currentDescriptor.singleEmpty;
+
   undoBtn.disabled = !canUndo(state);
 }
 
@@ -171,24 +245,21 @@ function syncSoundButton(enabled) {
 }
 
 /**
- * Cria um elemento DOM de esfera estilizada.
- * @param {BallColor} color
- * @returns {HTMLSpanElement}
- */
-function createBallElement(color) {
-  const ballEl = document.createElement('span');
-  ballEl.className = `ball ball--${color}`;
-  ballEl.dataset.color = color;
-  ballEl.setAttribute('aria-hidden', 'true');
-  return ballEl;
-}
-
-/**
- * Renderiza todos os tubos e esferas da fase atual (RF-001).
+ * Renderiza todos os tubos e esferas da partida atual aplicando densidade adaptativa (RF-001, RNF-003).
  */
 function renderBoard() {
   const fragment = document.createDocumentFragment();
   tubeEls = [];
+
+  // Ajusta densidade do tabuleiro conforme contagem de tubos (ADR-006)
+  const tubeCount = state.tubes.length;
+  let density = 'standard';
+  if (tubeCount >= 13) {
+    density = 'ultra';
+  } else if (tubeCount >= 9) {
+    density = 'compact';
+  }
+  boardEl.dataset.density = density;
 
   for (let i = 0; i < state.tubes.length; i += 1) {
     const tube = state.tubes[i];
@@ -198,7 +269,8 @@ function renderBoard() {
     tubeEl.dataset.tubeIndex = String(i);
 
     for (let j = 0; j < tube.length; j += 1) {
-      tubeEl.appendChild(createBallElement(tube[j]));
+      const hidden = isBallHidden(state, i, j);
+      tubeEl.appendChild(createBallElement(tube[j], hidden));
     }
 
     tubeEls.push(tubeEl);
@@ -218,19 +290,26 @@ function renderBoard() {
 }
 
 /**
- * Exibe o modal de vitória com transição GPU suave (RF-005).
+ * Exibe o modal de vitória com descrições adaptadas ao modo/estágio (RF-005, RF-013).
  */
 function openVictoryModal() {
-  const isFinalLevel = state.levelIndex >= getLevelCount() - 1;
-  victorySubtitleEl.textContent = isFinalLevel
-    ? 'Você completou todas as fases disponíveis!'
-    : `Nível ${state.levelIndex + 1} concluído com sucesso.`;
-  nextLevelBtn.textContent = isFinalLevel ? 'Jogar novamente' : 'Próximo nível';
+  if (currentDescriptor.mode === 'ultra') {
+    victorySubtitleEl.textContent = 'Incrível! Você superou um Nível Ultra!';
+    nextLevelBtn.textContent = 'Próximo nível';
+  } else if (
+    currentDescriptor.stageCount > 1 &&
+    currentDescriptor.stageIndex + 1 < currentDescriptor.stageCount
+  ) {
+    victorySubtitleEl.textContent = `Partida ${currentDescriptor.stageIndex + 1} de ${currentDescriptor.stageCount} do Nível ${currentDescriptor.levelNumber} concluída!`;
+    nextLevelBtn.textContent = 'Próxima partida';
+  } else {
+    victorySubtitleEl.textContent = `Nível ${currentDescriptor.levelNumber} concluído com sucesso.`;
+    nextLevelBtn.textContent = 'Próximo nível';
+  }
 
   victoryModalEl.hidden = false;
   victoryModalEl.setAttribute('aria-hidden', 'false');
 
-  // Garante reflow inicial antes de aplicar .is-open para ativar transição.
   requestAnimationFrame(() => {
     victoryModalEl.classList.add('is-open');
     nextLevelBtn.focus({ preventScroll: true });
@@ -248,19 +327,19 @@ function closeVictoryModal() {
 }
 
 /**
- * Carrega e renderiza uma fase pelo índice do catálogo.
- * @param {number} levelIndex
- * @param {{ readonly persist?: boolean }} [options]
+ * Carrega e inicializa uma partida/nível a partir do progresso (RF-008, RF-010, RF-011).
+ * @param {PlayerProgress} progress
  */
-function loadLevel(levelIndex, options = {}) {
+function loadStage(progress) {
   closeVictoryModal();
-  const level = getLevel(levelIndex);
-  const safeIndex = level.id - 1;
+  currentProgress = progress;
+  currentDescriptor = resolveStageDescriptor(currentProgress);
 
-  state = createInitialState(level.tubes, safeIndex);
-  if (options.persist) {
-    saveCurrentLevelIndex(safeIndex);
-  }
+  state = createInitialState(
+    currentDescriptor.tubes,
+    currentDescriptor.levelIndex,
+    currentDescriptor.hiddenMasks
+  );
 
   renderBoard();
 }
@@ -361,8 +440,10 @@ async function handleTubeTap(tubeIndex) {
     }
 
     if (result.isWon) {
-      // Salva avanço imediatamente para preservar progresso mesmo ao fechar no modal (RF-008).
-      saveCurrentLevelIndex(getNextLevelIndex(state.levelIndex));
+      // Salva o avanço da partida/nível imediatamente na vitória (RF-008).
+      const nextProgress = advanceProgress(currentProgress);
+      saveProgress(nextProgress);
+
       playVictory();
       void burstVictory(boardEl);
 
@@ -381,7 +462,7 @@ async function handleTubeTap(tubeIndex) {
 }
 
 /**
- * Reverte a última jogada com animação reversa (BR-008, RF-006).
+ * Reverte a última jogada com animação reversa (BR-008, BR-013, RF-006).
  */
 async function handleUndo() {
   unlockAudio();
@@ -452,7 +533,7 @@ function handleReset() {
  */
 function handleToggleSound() {
   const enabled = toggleSound();
-  saveAudioPreferences({ soundEnabled: enabled });
+  currentProgress = saveAudioPreferences({ soundEnabled: enabled });
   syncSoundButton(enabled);
 
   if (enabled) {
@@ -462,26 +543,30 @@ function handleToggleSound() {
 }
 
 /**
- * Avança para a próxima fase (ou reinicia o ciclo após a última).
+ * Avança para a próxima partida/nível (RF-008, RF-010, RF-011).
  */
 function handleNextLevel() {
   unlockAudio();
   playSelect();
-  loadLevel(getNextLevelIndex(state.levelIndex), { persist: true });
+  const nextProgress = state.isWon
+    ? loadProgress()
+    : advanceProgress(currentProgress);
+  saveProgress(nextProgress);
+  loadStage(nextProgress);
 }
 
 /**
  * Inicializa preferências, fase persistida e listeners de interação.
  */
 function init() {
-  const progress = loadProgress();
+  currentProgress = loadProgress();
   configureAudio({
-    soundEnabled: progress.soundEnabled,
-    hapticsEnabled: progress.hapticsEnabled,
+    soundEnabled: currentProgress.soundEnabled,
+    hapticsEnabled: currentProgress.hapticsEnabled,
   });
-  syncSoundButton(progress.soundEnabled);
+  syncSoundButton(currentProgress.soundEnabled);
 
-  loadLevel(progress.levelIndex, { persist: false });
+  loadStage(currentProgress);
 
   boardEl.addEventListener('click', (event) => {
     const target = event.target;
