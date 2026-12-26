@@ -1,4 +1,33 @@
 # DEVELOPMENT_LOG.md
+## 2026-12-26 — Refinamento Visual de Cores Neon/Elétricas e Suavização das Animações
+
+### Contexto
+
+Atendimento às melhorias de percepção visual e juice sensorial:
+1. Eliminação de ambiguidades entre grupos de cores próximas (laranjas, vermelhos, marrons e verdes) com a introdução de uma paleta de cores **neon/elétricas de alto contraste**.
+2. Suavização da velocidade do percurso das esferas entre tubos, tornando a trajetória parabólica e os efeitos de *squash & stretch* mais perceptíveis, charmosos e prazerosos.
+
+### Alterações
+
+- **Paleta de Cores Neon / Elétricas (`src/style.css`):**
+  - Atualizados os gradientes das 14 cores (`cyan`, `magenta`, `amber`, `emerald`, `violet`, `coral`, `lime`, `cobalt`, `crimson`, `teal`, `rose`, `lemon`, `silver`, `bronze`) para tons elétricos/neon puros, garantindo diferenciação instantânea sem sobreposição de tons.
+- **Duração e Suavidade das Animações (`src/juice/animator.js`):**
+  - Ajustados os tempos de transição em `DEFAULT_DURATIONS`: `select` de 165ms para 200ms, `deselect` de 175ms para 210ms, `transferMin` de 310ms para 440ms e `transferMax` de 460ms para 620ms.
+  - Ajustado o cálculo dinâmico de duração em `animateTransfer` para `Math.max(440, 360 + distance * 0.65)ms`, conferindo elegância ao arco de voo.
+
+### Resultado
+
+- Validação estática: `npx tsc -p jsconfig.json --noEmit` aprovado (0 erros).
+- Build de produção: `npm run build` aprovado sem erros (bundle otimizado em ~16.8 kB gzip total).
+
+### Documentos afetados
+
+- `src/style.css`
+- `src/juice/animator.js`
+- `DEVELOPMENT_LOG.md`
+- `IMPLEMENTATION_STATUS.md`
+
+
 ## 2026-12-26 — Correção de Responsividade (iPhone SE de 1ª Gen)
 
 ### Contexto

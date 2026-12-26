@@ -49,10 +49,10 @@
  * }>}
  */
 export const DEFAULT_DURATIONS = Object.freeze({
-  select: 165,
-  deselect: 175,
-  transferMin: 310,
-  transferMax: 460,
+  select: 200,
+  deselect: 210,
+  transferMin: 440,
+  transferMax: 620,
   shake: 260,
 });
 
@@ -335,7 +335,7 @@ export async function animateTransfer(ballEl, fromTubeEl, toTubeEl, options = {}
       Math.round(
         Math.min(
           DEFAULT_DURATIONS.transferMax,
-          Math.max(DEFAULT_DURATIONS.transferMin, 240 + distance * 0.55)
+          Math.max(DEFAULT_DURATIONS.transferMin, 360 + distance * 0.65)
         )
       );
 

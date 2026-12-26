@@ -14,7 +14,7 @@
 ## Progresso
 
 - **Versão vigente no código:** **v2.1 Completa**
-- **Última atualização:** Refinamento dos Níveis Pro, Expert, Ultra Procedural e Paleta de Cores (v2.1)
+- **Última atualização:** Paleta Neon/Elétrica de Alto Contraste e Suavização das Animações WAAPI
 - **Tarefa atual:** Nenhuma (todas as melhorias concluídas)
 
 ## Tarefas Concluídas
@@ -22,23 +22,21 @@
 - [x] TASK-001 a TASK-013 — Infraestrutura, Motor Lógico, Juice, Partículas, Geração Procedural e Orquestração v2.0
 - [x] TASK-v2.1 — Refinamento da Paleta de Alto Contraste, Nível 12 (Pro com 35 games), Nível 13 (Expert Infinito Padrão com 70% 1-Empty / 30% Mystery) e Nível Ultra Procedural (20%).
 - [x] TASK-Metadata-OG — Configuração de metadados Open Graph, Twitter Cards e link canônico.
+- [x] TASK-Visual-Juice — Paleta Neon / Elétrica de Altíssimo Contraste e desaceleração graciosa da trajetória parabólica das esferas.
 
 ## Arquivos Criados / Atualizados
 
-- `src/style.css` *(atualizado na v2.1: contraste máximo nos 14 tokens de cores)*
-- `src/game/levels.js` *(atualizado na v2.1: Nível 12 Pro com 35 games, ciclo Expert infinito 70%/30%)*
-- `src/main.js` *(atualizado na v2.1: HUD exibindo nomes 'Pro', 'Expert' e 'Ultra', modal adaptado)*
+- `src/style.css` *(atualizado: paleta neon/elétrica de alto contraste e responsividade iPhone SE 1ª Gen)*
+- `src/juice/animator.js` *(atualizado: durações de elevação e voo mais suaves e graciosas)*
+- `PRODUCT_SPEC.md`
+- `REQUIREMENTS.md`
 - `DEVELOPMENT_LOG.md`
 - `IMPLEMENTATION_STATUS.md`
 
 ## Validação
 
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros (0 erros).
-- `npm run build`: aprovado (`dist/` com `manifest.webmanifest`, `sw.js`, 7 entradas / 56.19 KiB):
-  - `dist/index.html`: 5.93 kB (1.64 kB gzip)
-  - `dist/assets/index-Cl4_Y0Dx.css`: 17.87 kB (4.45 kB gzip)
-  - `dist/assets/index-BB11PJlu.js`: 33.18 kB (10.44 kB gzip)
-  - **Total HTML + CSS + JS:** **16.43 kB gzip** (`RNF-005`: < 100 KB gzip).
+- `npm run build`: aprovado (`dist/` gerado com sucesso sem erros ou avisos).
 
 ## HANDOFF — Ponto de Retomada
 
