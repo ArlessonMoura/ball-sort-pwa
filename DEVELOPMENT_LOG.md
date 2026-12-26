@@ -1,4 +1,29 @@
 # DEVELOPMENT_LOG.md
+## 2026-12-26 — Correção de Responsividade (iPhone SE de 1ª Gen)
+
+### Contexto
+
+Melhoria da responsividade para telas muito pequenas, visando o suporte mínimo ao iPhone SE de primeira geração.
+
+### Alterações
+
+- Adicionado `media query` específico para `max-width: 320px` no `src/style.css`.
+- Ajuste das variáveis CSS `--ball-size`, `--board-col-gap` e `--board-row-gap` para assegurar que tabuleiros mais densos não sofram cortes de conteúdo ou desproporcionalidade entre tubos e esferas em telas estreitas.
+
+### Resultado
+
+- Validação estática: `npx tsc -p jsconfig.json --noEmit` aprovado.
+- Build de produção: `npm run build` aprovado sem erros.
+
+### Documentos afetados
+
+- `src/style.css`
+- `PRODUCT_SPEC.md`
+- `REQUIREMENTS.md`
+- `DEVELOPMENT_LOG.md`
+- `IMPLEMENTATION_STATUS.md`
+
+
 ## 2026-12-25 — Conclusão da TASK-Metadata-OG (Configuração Open Graph e Twitter Cards)
 
 ### Contexto

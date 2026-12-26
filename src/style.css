@@ -923,6 +923,15 @@ button {
   }
 }
 
+@media (max-width: 320px) {
+  :root {
+    --ball-size: clamp(26px, 8vw, 32px);
+    --board-col-gap: 6px;
+    --board-row-gap: 20px;
+  }
+}
+
+
 @media (max-width: 360px) {
   :root {
     --ball-size: clamp(34px, 10.6vw, 42px);

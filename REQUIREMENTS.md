@@ -25,6 +25,8 @@
 | :--- | :--- | :--- | :--- | :---: |
 | **RNF-001** | Desempenho | Taxa de quadros constante | Animações utilizam exclusivamente propriedades compostas por GPU (`transform`, `opacity`), mantendo 60fps em dispositivos Android intermediários (incluindo tabuleiros Ultra de 14+ tubos). | Implementado (v1.0) / Validar em Ultra |
 | **RNF-002** | PWA / Offline | Instalação e funcionamento offline | Possui `manifest.webmanifest` validado e Service Worker ativo; funciona 100% sem conexão após o primeiro carregamento. | Implementado |
+| **RNF-008** | Responsividade | Suporte a telas a partir de 320px | O layout ajusta-se dinamicamente (incluindo iPhone SE de 1ª geração), dimensionando proporcionalmente tubos e esferas (`--ball-size`, gaps e margens) sem corte de conteúdo em retrato. | Implementado |
+
 | **RNF-003** | UX Mobile Nativa | Bloqueio de gestos e densidade adaptativa | Roda em `display: standalone`, `orientation: portrait`, sem *pull-to-refresh* (`overscroll-behavior-y: none`), sem zoom por toque duplo (`touch-action: manipulation`), respeitando `safe-area-inset` e acomodando até 14+ tubos sem scroll. | Implementado (v1.0) / Expandir (v2.0) |
 | **RNF-004** | Manutenibilidade | Tipagem estática via JSDoc | Todo código JavaScript possui `// @ts-check` e anotações JSDoc válidas sem erros no compilador TypeScript (`tsc --noEmit`). | Implementado |
 | **RNF-005** | Tamanho de Pacote | Leveza extrema | Bundle final (HTML + CSS + JS) inferior a 100 KB (gzip), sem uso de engines externas pesadas ou assets de áudio/imagem binários desnecessários. | Implementado (12.14 kB gzip) |

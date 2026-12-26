@@ -33,6 +33,8 @@ A progressão do jogo é dividida em quatro faixas bem definidas:
 | **Níveis 5 a 10** | **Fixação e evolução mental** (*tutorial invisível*) | **3 games por nível** | **18 games fixos** | Evolução gradual de raciocínio espacial (4 a 6 cores, 6 a 8 tubos), consolidando padrões de abertura de espaço e agrupamento. |
 | **Níveis 11 e 12** | **Fluxo prazeroso** (entrada no patamar avançado) | **1+ game (transição ao infinito)** | **Base + infinito** | Alta dificuldade sem estresse excessivo e bom tempo por partida. A partir daqui o jogo entra no ciclo procedural infinito. |
 | **Ciclo Infinito (13+)** | **Longevidade infinita dosada** | **1 game procedural por nível** | **Infinito** | A cada nova partida: **20%** de chance de **Nível Ultra**; nos **80%** restantes (modo padrão avançado), **40%** de chance de **bolas ocultas** e **40%** de chance de **apenas 1 tubo livre**. |
+- **Responsividade Adaptativa (iPhone SE 1ª Gen e superiores):** Suporte garantido a viewports a partir de `320px` de largura sem corte de conteúdo e com dimensionamento proporcional entre tubos e esferas (`ADR-006`).
+
 | **Nível Ultra** | **Hardcore dosado** (pico de desafio e recompensa) | **1 game procedural quando sorteado** | **20% no infinito** | **`14` ou mais tubos** (`12+` cores), **bolas ocultas (*Mystery Mode*)** obrigatórias e apenas **`1` ou `2` tubos vazios** de manobra. |
 
 > **Nota de modelagem sobre probabilidades independentes no Ciclo Infinito:**  
