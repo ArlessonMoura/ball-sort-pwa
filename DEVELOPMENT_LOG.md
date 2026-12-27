@@ -1,5 +1,32 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-27 — Correção de Responsividade e Overflow no iPhone SE 1ª Geração (`320×568`)
+
+### Contexto
+
+Nos níveis mais altos (`compact`/`ultra`), os tubos ultrapassavam os limites de `vh`/`vw` e se sobrepunham ao HUD em telas compactas (especialmente iPhone SE 1ª geração `320×568` e Safari com barras `320×460`).
+
+### Causas Raiz Identificadas
+
+1. Em `src/style.css`, `@media (max-width: 360px)` vinha **depois** de `@media (max-width: 320px)`, sobrescrevendo `--ball-size` (`26px → 34px`) e `--board-col-gap` (`6px → 10px`) em telas de `320px`.
+2. `.hud` não possuía `position: relative; z-index`, permitindo que tubos (com `backdrop-filter`/`will-change`) pintassem por cima da barra superior quando o tabuleiro excedia a altura útil.
+3. `.tube::before` tinha `left/right: -5px` fixo, somando `10px` extras por tubo e colidindo em fileiras densas.
+4. O dimensionamento estático via `clamp()` não considerava simultaneamente a área útil real (`width × height`) da `.board-stage` + folga de elevação (`--ball-lift`).
+
+### Alterações
+
+- `src/style.css`: adicionado `position: relative; z-index: 20` no `.hud` (`z-index: 1` em `.board-stage`), reordenada a cascata `@media` (`max-width: 360px` antes de `max-width: 320px`), compactados padding/HUD em telas baixas (`<= 660px`) e estreitas (`<= 320px`), e parametrizados `--tube-lip-offset`, `--tube-lip-height` e `--board-max-width`.
+- `src/main.js`: implementado `fitBoardToStage()` (acionado em `renderBoard()`, `ResizeObserver` em `.board-stage`, `resize` e `orientationchange`) calculando `rows × cols` e o maior `--ball-size` (com `ballLift` e `rowGap` inclusos) que cabe matematicamente dentro de `stageW × stageH`, aplicando as variáveis diretamente em `#board` e sincronizando `--ball-lift` em `.board-stage`.
+
+### Resultado
+
+Validado matematicamente em Node para `3..16` tubos (`ALL_RESPONSIVE_MATH_OK`: zero overflow em `320×568`, `320×460`, `360×640` e `390×844`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**19.36 kB gzip**, 9 entradas / 77.95 KiB em precache).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-27 — Correção: *Mystery Ball* não aplicada no Nível 12 (Pro)
 
 ### Contexto

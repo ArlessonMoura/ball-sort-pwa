@@ -211,6 +211,8 @@ button {
    ========================================================================== */
 
 .hud {
+  position: relative;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -425,14 +427,16 @@ button {
 
 .board-stage {
   position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
+  min-width: 0;
   min-height: 0;
   padding-top: var(--ball-lift);
-  padding-bottom: clamp(8px, 2vh, 24px);
+  padding-bottom: clamp(6px, 1.5vh, 18px);
 }
 
 .board {
@@ -443,7 +447,7 @@ button {
   align-content: center;
   gap: var(--board-row-gap) var(--board-col-gap);
   width: 100%;
-  max-width: 460px;
+  max-width: var(--board-max-width, 480px);
 }
 
 /* Adaptive Board Density (ADR-006 / RNF-003) */
@@ -459,16 +463,18 @@ button {
 }
 
 .board[data-density='ultra'] {
-  --ball-size: clamp(26px, 7.6vw, 38px);
+  --ball-size: clamp(22px, 7vw, 38px);
   --ball-gap: 3px;
-  --tube-pad-x: 4px;
-  --tube-pad-top: 7px;
-  --tube-pad-bottom: 6px;
+  --tube-pad-x: 3.5px;
+  --tube-pad-top: 6px;
+  --tube-pad-bottom: 5px;
   --tube-border-w: 1.5px;
-  --ball-lift: calc(var(--ball-size) * 0.85);
-  --board-col-gap: clamp(6px, 2vw, 11px);
-  --board-row-gap: clamp(18px, 3vh, 28px);
-  max-width: 500px;
+  --tube-lip-offset: -2px;
+  --tube-lip-height: 7px;
+  --ball-lift: calc(var(--ball-size) * 0.72);
+  --board-col-gap: clamp(5px, 1.8vw, 11px);
+  --board-row-gap: clamp(16px, 2.8vh, 28px);
+  max-width: var(--board-max-width, 500px);
 }
 
 /* ==========================================================================
@@ -514,10 +520,10 @@ button {
 .tube::before {
   content: '';
   position: absolute;
-  top: -5px;
-  left: -5px;
-  right: -5px;
-  height: 11px;
+  top: -4px;
+  left: var(--tube-lip-offset, -4px);
+  right: var(--tube-lip-offset, -4px);
+  height: var(--tube-lip-height, 10px);
   border-radius: 999px;
   border: 1.5px solid rgba(255, 255, 255, 0.38);
   background: linear-gradient(
@@ -1093,26 +1099,118 @@ button {
 }
 
 /* ==========================================================================
-   Small Viewports & Reduced Motion
+   Small Viewports & Reduced Motion (ordered widest -> narrowest!)
    ========================================================================== */
 
 @media (max-height: 660px) {
   :root {
-    --ball-size: clamp(32px, 6.2vh, 42px);
-    --board-row-gap: clamp(26px, 5vh, 38px);
+    --ball-size: clamp(28px, 5.8vh, 42px);
+    --board-row-gap: clamp(22px, 4.4vh, 36px);
+  }
+
+  .app-shell {
+    padding:
+      calc(var(--safe-top) + 8px)
+      calc(var(--safe-right) + 10px)
+      calc(var(--safe-bottom) + 10px)
+      calc(var(--safe-left) + 10px);
+  }
+
+  .hud {
+    padding: 7px 10px 7px 12px;
+    border-radius: 18px;
+  }
+
+  .hud-level-value {
+    font-size: 1.3rem;
+  }
+
+  .hud-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .hud-icon {
+    width: 20px;
+    height: 20px;
   }
 
   .board[data-density='ultra'] {
-    --ball-size: clamp(23px, 4.4vh, 29px);
-    --board-row-gap: clamp(12px, 2.2vh, 18px);
+    --ball-size: clamp(21px, 4.2vh, 28px);
+    --board-row-gap: clamp(14px, 2.4vh, 20px);
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --ball-size: clamp(28px, 9.4vw, 40px);
+    --board-col-gap: 8px;
+  }
+
+  .app-shell {
+    padding-left: calc(var(--safe-left) + 10px);
+    padding-right: calc(var(--safe-right) + 10px);
+  }
+
+  .hud {
+    padding: 7px 9px 7px 12px;
+    gap: 8px;
+  }
+
+  .hud-actions {
+    gap: 6px;
+  }
+
+  .hud-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
   }
 }
 
 @media (max-width: 320px) {
   :root {
-    --ball-size: clamp(26px, 8vw, 32px);
+    --ball-size: clamp(24px, 7.6vw, 32px);
     --board-col-gap: 6px;
-    --board-row-gap: 20px;
+    --board-row-gap: 18px;
+  }
+
+  .app-shell {
+    padding:
+      calc(var(--safe-top) + 6px)
+      calc(var(--safe-right) + 8px)
+      calc(var(--safe-bottom) + 8px)
+      calc(var(--safe-left) + 8px);
+  }
+
+  .hud {
+    padding: 6px 8px 6px 10px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+
+  .hud-level-value {
+    font-size: 1.18rem;
+  }
+
+  .hud-level-label {
+    font-size: 0.64rem;
+  }
+
+  .hud-actions {
+    gap: 5px;
+  }
+
+  .hud-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .hud-icon {
+    width: 18px;
+    height: 18px;
   }
 
   .start-card {
@@ -1128,24 +1226,6 @@ button {
 
   .level-chip-num {
     font-size: 0.86rem;
-  }
-}
-
-
-@media (max-width: 360px) {
-  :root {
-    --ball-size: clamp(34px, 10.6vw, 42px);
-    --board-col-gap: 10px;
-  }
-
-  .hud {
-    padding: 8px 10px 8px 14px;
-  }
-
-  .hud-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
   }
 }
 

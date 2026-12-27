@@ -14,7 +14,7 @@
 ## Progresso
 
 - **Versão vigente no código:** **v2.2 Completa**
-- **Última tarefa concluída:** Correção de *Mystery Ball* no Nível 12 (**Pro**) (`src/game/levels.js`)
+- **Última tarefa concluída:** Correção de responsividade/overflow para iPhone SE 1ª Gen (`320×568` / `320×460`) (`src/style.css`, `src/main.js`)
 - **Tarefa atual:** Nenhuma (todas as melhorias concluídas)
 
 ## Tarefas Concluídas
@@ -25,18 +25,21 @@
 - [x] TASK-Visual-Juice — Paleta Neon / Elétrica de Altíssimo Contraste e desaceleração graciosa da trajetória parabólica das esferas.
 - [x] TASK-014 — Seletor de nível inicial na abertura do app e via botão de nível no HUD (`BR-017`, `RF-015`).
 - [x] Fix Pro Mystery Ball — Geração real de `hiddenMasks` via `buildMysteryMasks` nas sub-fases com *Mystery Ball* do Nível 12 (`BR-013`, `RF-012`).
+- [x] Fix Responsividade iPhone SE 1ª Gen — Correção da ordem das media queries (`360px` → `320px`), `z-index` do HUD, ajuste da borda/boca dos tubos e algoritmo `fitBoardToStage()` garantindo ajuste exato de `3..16` tubos sem overflow (`RNF-003`, `RNF-008`).
 
 ## Arquivos Criados / Atualizados
 
-- `src/game/levels.js` *(atualizado: `buildMysteryMasks` aplicado em `resolveStageDescriptor` no Nível 12 Pro)*
+- `src/style.css` *(atualizado: `z-index: 20` no HUD, ordem correta `360px` → `320px`, HUD compacto em telas baixas/estreitas, variáveis `--tube-lip-offset`/`--tube-lip-height`/`--board-max-width`)*
+- `src/main.js` *(atualizado: `fitBoardToStage()` com `ResizeObserver`, `resize` e `orientationchange`)*
+- `src/game/levels.js` *(atualizado anteriormente: `buildMysteryMasks` no Nível 12 Pro)*
 - `DEVELOPMENT_LOG.md`
 - `IMPLEMENTATION_STATUS.md`
 
 ## Validação
 
-- `node` tests (Nível 12 Pro): aprovado (`PRO_35_OK | mystery=16/35 (45.7%) | singleEmpty=21/35` — todas as 16 partidas `mystery` agora possuem esferas ocultas reais abaixo do topo, determinismo validado e topo sempre visível).
+- `node` responsive math check (`3..16` tubos): aprovado (`ALL_RESPONSIVE_MATH_OK`) — zero overflow em `320×568` (`14t: 3×5 28px`, `16t: 3×6 29px`), `320×460` (`14t/16t: 22px`), `360×640` (`34px`) e `390×844` (`47px`).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros (0 erros).
-- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, 9 entradas em precache / 75.15 KiB; total HTML+CSS+JS = **18.48 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
+- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, 9 entradas em precache / 77.95 KiB; total HTML+CSS+JS = **19.36 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
 
 ## HANDOFF — Ponto de Retomada
 
