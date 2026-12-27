@@ -1,7 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f111a"/>
-  <rect x="196" y="76" width="120" height="360" rx="60" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.35)" stroke-width="10"/>
-  <circle cx="256" cy="366" r="44" fill="#00d2ff"/>
-  <circle cx="256" cy="266" r="44" fill="#ff2a85"/>
-  <circle cx="256" cy="166" r="44" fill="#ffb703"/>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1b2136"/>
+      <stop offset="100%" stop-color="#0b0d15"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18"/>
+    </linearGradient>
+    <radialGradient id="gold" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="48%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#7c5600"/>
+    </radialGradient>
+    <radialGradient id="magenta" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffa8ff"/>
+      <stop offset="48%" stop-color="#ff00ff"/>
+      <stop offset="100%" stop-color="#610061"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#b8ffff"/>
+      <stop offset="48%" stop-color="#00ffff"/>
+      <stop offset="100%" stop-color="#005e66"/>
+    </radialGradient>
+    <radialGradient id="glow-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="128" r="88" fill="url(#glow-gold)"/>
+  <circle cx="256" cy="128" r="46" fill="url(#gold)"/>
+  <ellipse cx="242" cy="112" rx="14" ry="9" fill="#ffffff" opacity="0.65" transform="rotate(-28 242 112)"/>
+  <path d="M196 206v178a60 60 0 0 0 120 0V206" fill="url(#glass)" stroke="rgba(255,255,255,0.42)" stroke-width="6"/>
+  <ellipse cx="256" cy="206" rx="68" ry="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.52)" stroke-width="5"/>
+  <circle cx="256" cy="384" r="44" fill="url(#cyan)"/>
+  <ellipse cx="242" cy="368" rx="13" ry="8" fill="#ffffff" opacity="0.62" transform="rotate(-28 242 368)"/>
+  <circle cx="256" cy="284" r="44" fill="url(#magenta)"/>
+  <ellipse cx="242" cy="268" rx="13" ry="8" fill="#ffffff" opacity="0.62" transform="rotate(-28 242 268)"/>
+  <rect x="208" y="232" width="10" height="142" rx="5" fill="#ffffff" opacity="0.22"/>
 </svg>

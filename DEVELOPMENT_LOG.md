@@ -1,5 +1,27 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-27 — Novas Artes 3D e Suíte Completa de Ícones PNG Multiplataforma (Android, iOS, PC e OG)
+
+### Contexto
+
+Substituição das artes SVG antigas por visuais 3D minimalistas em estética glassmorphism e preenchimento dos gaps de compatibilidade PNG para instalação no Android/PC, `apple-touch-icon` no iOS Safari e prévia social em redes que ignoram SVG (`og:image`).
+
+### Alterações
+
+- Geradas novas artes 3D (ícone `1:1` e banner editorial `1200×630`) e exportados em `public/icons/`: `icon-192.png` (`192×192`), `icon-512.png` (`512×512`), `icon-maskable-512.png` (`512×512` com safe-zone ampla), `apple-touch-icon.png` (`180×180` opaco) e `og-image.png` (`1200×630`); removido o antigo `og-image.svg`.
+- Redesenhado `public/icons/icon.svg` como favicon vetorial minimalista alinhado à nova identidade visual.
+- Atualizado `vite.config.js`: ícones PNG `any`/`maskable` + `icon.svg` no `manifest.webmanifest`, `includeAssets` completo e `globIgnores: ['**/og-image.png']` para não inflar o cache offline.
+- Atualizado `index.html`: `<link rel="icon" type="image/png" sizes="192x192">`, `<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">` e `og:image`/`twitter:image` apontando para `og-image.png` (`image/png`).
+
+### Resultado
+
+Validado com `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (`manifest.webmanifest` e `sw.js` atualizados sem precache de `og-image.png`).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-27 — Aplicação da Nova Paleta de 14 Cores de Alto Contraste
 
 ### Contexto

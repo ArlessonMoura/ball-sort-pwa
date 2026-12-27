@@ -14,7 +14,7 @@
 ## Progresso
 
 - **Versão vigente no código:** **v2.2 Completa**
-- **Última tarefa concluída:** Atualização da paleta aprovada de 14 cores de alto contraste (`src/style.css`, `src/juice/particles.js`)
+- **Última tarefa concluída:** Novas artes 3D e ícones PNG multiplataforma PWA (Android, iOS, PC e Open Graph) (`public/icons/*`, `vite.config.js`, `index.html`)
 - **Tarefa atual:** Nenhuma (todas as melhorias concluídas)
 
 ## Tarefas Concluídas
@@ -28,11 +28,13 @@
 - [x] Fix Responsividade Total (100% proporcional) — Eliminados valores fixos em `px` de layout/sizing em `style.css` (`clamp`, `rem`, `em`, `%`, `dvh`, `vw`, `calc(var(--ball-size) * ...)`), `fitBoardToStage()` em frações puras, e deslocamentos/partículas escalados proporcionalmente.
 - [x] Fix Quebra Subpixel em Breakpoints (`378×616`) — Substituído `flex-wrap: wrap` + `max-width` por fileiras explícitas `.board-row` (`flex-wrap: nowrap`) e cálculo de pior caso para bordas (`2px`) em `fitBoardToStage()`.
 - [x] Paleta 14 Cores Aprovada (`RNF-007`) — Aplicada a nova seleção de 14 cores distintas (com tons `Oliva`, `Azul`, `Vermelho`, `Azure`, `Rosa Pastel`, `Ouro`, `Branco` e `Menta`) preservando os identificadores do domínio.
+- [x] Artes 3D e PWA Multiplataforma (Android / iOS / PC / OG) — Novos ícones PNG (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`), novo favicon `icon.svg` e novo `og-image.png` (`1200×630`, excluído do precache offline).
 
 ## Arquivos Criados / Atualizados
 
-- `src/style.css` *(atualizado: novos tokens 3D das 14 cores aprovadas)*
-- `src/juice/particles.js` *(atualizado: `BALL_PARTICLE_COLORS` sincronizado com as 14 cores)*
+- `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/icon-maskable-512.png`, `public/icons/apple-touch-icon.png`, `public/icons/icon.svg`, `public/icons/og-image.png` *(removido `og-image.svg`)*
+- `vite.config.js` *(manifest com PNGs `any`/`maskable` + `globIgnores: ['**/og-image.png']`)*
+- `index.html` *(`apple-touch-icon.png`, favicon PNG `192×192`, `og:image`/`twitter:image` em PNG)*
 - `DEVELOPMENT_LOG.md`
 - `IMPLEMENTATION_STATUS.md`
 
