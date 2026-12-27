@@ -14,7 +14,7 @@
 ## Progresso
 
 - **Versão vigente no código:** **v2.2 Completa**
-- **Última tarefa concluída:** Eliminação de quebra subpixel em `flex-wrap` via fileiras explícitas `.board-row` (`flex-wrap: nowrap`) (`src/style.css`, `src/main.js`)
+- **Última tarefa concluída:** Atualização da paleta aprovada de 14 cores de alto contraste (`src/style.css`, `src/juice/particles.js`)
 - **Tarefa atual:** Nenhuma (todas as melhorias concluídas)
 
 ## Tarefas Concluídas
@@ -27,11 +27,12 @@
 - [x] Fix Pro Mystery Ball — Geração real de `hiddenMasks` via `buildMysteryMasks` nas sub-fases com *Mystery Ball* do Nível 12 (`BR-013`, `RF-012`).
 - [x] Fix Responsividade Total (100% proporcional) — Eliminados valores fixos em `px` de layout/sizing em `style.css` (`clamp`, `rem`, `em`, `%`, `dvh`, `vw`, `calc(var(--ball-size) * ...)`), `fitBoardToStage()` em frações puras, e deslocamentos/partículas escalados proporcionalmente.
 - [x] Fix Quebra Subpixel em Breakpoints (`378×616`) — Substituído `flex-wrap: wrap` + `max-width` por fileiras explícitas `.board-row` (`flex-wrap: nowrap`) e cálculo de pior caso para bordas (`2px`) em `fitBoardToStage()`.
+- [x] Paleta 14 Cores Aprovada (`RNF-007`) — Aplicada a nova seleção de 14 cores distintas (com tons `Oliva`, `Azul`, `Vermelho`, `Azure`, `Rosa Pastel`, `Ouro`, `Branco` e `Menta`) preservando os identificadores do domínio.
 
 ## Arquivos Criados / Atualizados
 
-- `src/style.css` *(atualizado: `.board` em coluna com `.board-row` `flex-wrap: nowrap`)*
-- `src/main.js` *(atualizado: `layoutTubeRows(cols)` agrupando exatamente `cols` tubos por `.board-row` e reserva de pior caso de borda `2px`)*
+- `src/style.css` *(atualizado: novos tokens 3D das 14 cores aprovadas)*
+- `src/juice/particles.js` *(atualizado: `BALL_PARTICLE_COLORS` sincronizado com as 14 cores)*
 - `DEVELOPMENT_LOG.md`
 - `IMPLEMENTATION_STATUS.md`
 

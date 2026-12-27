@@ -52,20 +52,20 @@ export const GOLD_COLORS = Object.freeze([
  * @type {Readonly<Record<string, string>>}
  */
 export const BALL_PARTICLE_COLORS = Object.freeze({
-  cyan: '#00d2ff',
-  magenta: '#ff4da0',
-  amber: '#ffca2c',
-  emerald: '#34d399',
-  violet: '#a78bfa',
-  coral: '#ff7f5e',
-  lime: '#a3e635',
-  cobalt: '#60a5fa',
-  crimson: '#f87171',
-  teal: '#2dd4bf',
-  rose: '#f9a8d4',
-  lemon: '#fde047',
-  silver: '#e2e8f0',
-  bronze: '#d97706',
+  cyan: '#00ffff',
+  magenta: '#ff00ff',
+  amber: '#ff6600',
+  emerald: '#00ff00',
+  violet: '#7f00ff',
+  coral: '#ff007f',
+  lime: '#808000',
+  cobalt: '#0000ff',
+  crimson: '#ff0000',
+  teal: '#0080ff',
+  rose: '#fabed4',
+  lemon: '#ffd700',
+  silver: '#ffffff',
+  bronze: '#aaffc3',
 });
 
 /**

@@ -1,5 +1,25 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-27 — Aplicação da Nova Paleta de 14 Cores de Alto Contraste
+
+### Contexto
+
+Substituição dos tokens visuais das 14 cores pela nova seleção aprovada pelo usuário para maximizar diferenciação visual no modo **Ultra** (`RNF-007`), mantendo os identificadores existentes de `BallColor` (sem quebrar saves ou fases).
+
+### Alterações
+
+- `src/style.css`: atualizados os tokens `--ball-*-light/mid/dark/bounce` (`cyan: #00ffff`, `magenta: #ff00ff`, `amber: #ff6600`, `emerald: #00ff00`, `violet: #7f00ff`, `coral: #ff007f`, `lime: #808000`, `cobalt: #0000ff`, `crimson: #ff0000`, `teal: #0080ff`, `rose: #fabed4`, `lemon: #ffd700`, `silver: #ffffff`, `bronze: #aaffc3`).
+- `src/juice/particles.js`: sincronizado `BALL_PARTICLE_COLORS` com os 14 novos códigos hex.
+
+### Resultado
+
+Validado com `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` sem erros.
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-27 — Correção Definitiva de Quebra Subpixel em Breakpoints (`378×616`)
 
 ### Contexto

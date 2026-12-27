@@ -44,76 +44,76 @@
   --board-col-gap: calc(var(--ball-size) * 0.24);
   --board-row-gap: calc(var(--ball-lift) * 0.85 + var(--ball-size) * 0.12);
 
-  /* 14 Domain Ball Colors (Ultra High-Contrast Electric / Neon Palette) */
-  --ball-cyan-light: #e0ffff;
-  --ball-cyan-mid: #00f0ff;
-  --ball-cyan-dark: #005080;
-  --ball-cyan-bounce: rgba(0, 240, 255, 0.55);
+  /* 14 Domain Ball Colors (Approved High-Contrast Palette) */
+  --ball-cyan-light: #a6ffff;
+  --ball-cyan-mid: #00ffff;
+  --ball-cyan-dark: #006161;
+  --ball-cyan-bounce: rgba(0, 255, 255, 0.48);
 
-  --ball-magenta-light: #ffccee;
-  --ball-magenta-mid: #ff0099;
-  --ball-magenta-dark: #700040;
-  --ball-magenta-bounce: rgba(255, 0, 153, 0.55);
+  --ball-magenta-light: #ffa6ff;
+  --ball-magenta-mid: #ff00ff;
+  --ball-magenta-dark: #610061;
+  --ball-magenta-bounce: rgba(255, 0, 255, 0.48);
 
-  --ball-amber-light: #fff5cc;
-  --ball-amber-mid: #ffaa00;
-  --ball-amber-dark: #7a4800;
-  --ball-amber-bounce: rgba(255, 170, 0, 0.55);
+  --ball-amber-light: #ffc9a6;
+  --ball-amber-mid: #ff6600;
+  --ball-amber-dark: #612700;
+  --ball-amber-bounce: rgba(255, 102, 0, 0.48);
 
-  --ball-emerald-light: #d0ffea;
-  --ball-emerald-mid: #00ff66;
-  --ball-emerald-dark: #005520;
-  --ball-emerald-bounce: rgba(0, 255, 102, 0.55);
+  --ball-emerald-light: #a6ffa6;
+  --ball-emerald-mid: #00ff00;
+  --ball-emerald-dark: #006100;
+  --ball-emerald-bounce: rgba(0, 255, 0, 0.48);
 
-  --ball-violet-light: #f3d9ff;
-  --ball-violet-mid: #aa00ff;
-  --ball-violet-dark: #440077;
-  --ball-violet-bounce: rgba(170, 0, 255, 0.55);
+  --ball-violet-light: #d2a6ff;
+  --ball-violet-mid: #7f00ff;
+  --ball-violet-dark: #300061;
+  --ball-violet-bounce: rgba(127, 0, 255, 0.48);
 
-  --ball-coral-light: #ffe5cc;
-  --ball-coral-mid: #ff3300;
-  --ball-coral-dark: #771100;
-  --ball-coral-bounce: rgba(255, 51, 0, 0.55);
+  --ball-coral-light: #ffa6d2;
+  --ball-coral-mid: #ff007f;
+  --ball-coral-dark: #610030;
+  --ball-coral-bounce: rgba(255, 0, 127, 0.48);
 
-  --ball-lime-light: #f5ffb8;
-  --ball-lime-mid: #bfff00;
-  --ball-lime-dark: #4b6600;
-  --ball-lime-bounce: rgba(191, 255, 0, 0.55);
+  --ball-lime-light: #d3d3a6;
+  --ball-lime-mid: #808000;
+  --ball-lime-dark: #313100;
+  --ball-lime-bounce: rgba(128, 128, 0, 0.48);
 
-  --ball-cobalt-light: #d6e4ff;
-  --ball-cobalt-mid: #0055ff;
-  --ball-cobalt-dark: #001a77;
-  --ball-cobalt-bounce: rgba(0, 85, 255, 0.55);
+  --ball-cobalt-light: #a6a6ff;
+  --ball-cobalt-mid: #0000ff;
+  --ball-cobalt-dark: #000061;
+  --ball-cobalt-bounce: rgba(0, 0, 255, 0.48);
 
-  --ball-crimson-light: #ffccd5;
-  --ball-crimson-mid: #ff0033;
-  --ball-crimson-dark: #660014;
-  --ball-crimson-bounce: rgba(255, 0, 51, 0.55);
+  --ball-crimson-light: #ffa6a6;
+  --ball-crimson-mid: #ff0000;
+  --ball-crimson-dark: #610000;
+  --ball-crimson-bounce: rgba(255, 0, 0, 0.48);
 
-  --ball-teal-light: #ccffff;
-  --ball-teal-mid: #00ffcc;
-  --ball-teal-dark: #005544;
-  --ball-teal-bounce: rgba(0, 255, 204, 0.55);
+  --ball-teal-light: #a6d3ff;
+  --ball-teal-mid: #0080ff;
+  --ball-teal-dark: #003161;
+  --ball-teal-bounce: rgba(0, 128, 255, 0.48);
 
-  --ball-rose-light: #ffe0eb;
-  --ball-rose-mid: #ff5599;
-  --ball-rose-dark: #771133;
-  --ball-rose-bounce: rgba(255, 85, 153, 0.55);
+  --ball-rose-light: #fde8f0;
+  --ball-rose-mid: #fabed4;
+  --ball-rose-dark: #5f4851;
+  --ball-rose-bounce: rgba(250, 190, 212, 0.48);
 
-  --ball-lemon-light: #ffffcc;
-  --ball-lemon-mid: #ffee00;
-  --ball-lemon-dark: #666000;
-  --ball-lemon-bounce: rgba(255, 238, 0, 0.55);
+  --ball-lemon-light: #fff1a6;
+  --ball-lemon-mid: #ffd700;
+  --ball-lemon-dark: #615200;
+  --ball-lemon-bounce: rgba(255, 215, 0, 0.48);
 
   --ball-silver-light: #ffffff;
-  --ball-silver-mid: #cbd5e1;
-  --ball-silver-dark: #334155;
-  --ball-silver-bounce: rgba(241, 245, 249, 0.65);
+  --ball-silver-mid: #ffffff;
+  --ball-silver-dark: #616161;
+  --ball-silver-bounce: rgba(255, 255, 255, 0.48);
 
-  --ball-bronze-light: #ffe8cc;
-  --ball-bronze-mid: #d97706;
-  --ball-bronze-dark: #451a03;
-  --ball-bronze-bounce: rgba(217, 119, 6, 0.55);
+  --ball-bronze-light: #e1ffea;
+  --ball-bronze-mid: #aaffc3;
+  --ball-bronze-dark: #41614a;
+  --ball-bronze-bounce: rgba(170, 255, 195, 0.48);
 
   /* Typography */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
