@@ -1,5 +1,24 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-27 — Correção: *Mystery Ball* não aplicada no Nível 12 (Pro)
+
+### Contexto
+
+Identificado que, nas sub-fases do Nível 12 (**Pro**), `resolveStageDescriptor` calculava corretamente a flag `mystery` (exibindo o badge `? Mistério` no HUD), porém retornava sempre `hiddenMasks: visibleMasksFor(tubes)` (todas visíveis).
+
+### Alterações
+
+- `src/game/levels.js`: importado `buildMysteryMasks` de `src/game/generator.js` e aplicado em `resolveStageDescriptor` quando `isProLevel && mystery`, usando o mesmo `rng` semeado da sub-fase (`mode: 'standard'`).
+
+### Resultado
+
+Validado em todas as 35 sub-fases do Nível 12 (**Pro**): `16/35` partidas com `mystery=true` agora possuem esferas ocultas reais abaixo do topo (determinístico, topo sempre visível — `BR-013`), `21/35` com 1 tubo livre, `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**18.48 kB gzip**).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-26 — Conclusão da TASK-014 (Seletor de Nível Inicial e Acesso pelo HUD)
 
 ### Contexto

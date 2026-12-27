@@ -14,7 +14,7 @@
 ## Progresso
 
 - **Versão vigente no código:** **v2.2 Completa**
-- **Última tarefa concluída:** TASK-014 — Modal de Seleção de Nível Inicial e Acesso pelo HUD
+- **Última tarefa concluída:** Correção de *Mystery Ball* no Nível 12 (**Pro**) (`src/game/levels.js`)
 - **Tarefa atual:** Nenhuma (todas as melhorias concluídas)
 
 ## Tarefas Concluídas
@@ -24,24 +24,19 @@
 - [x] TASK-Metadata-OG — Configuração de metadados Open Graph, Twitter Cards e link canônico.
 - [x] TASK-Visual-Juice — Paleta Neon / Elétrica de Altíssimo Contraste e desaceleração graciosa da trajetória parabólica das esferas.
 - [x] TASK-014 — Seletor de nível inicial na abertura do app e via botão de nível no HUD (`BR-017`, `RF-015`).
+- [x] Fix Pro Mystery Ball — Geração real de `hiddenMasks` via `buildMysteryMasks` nas sub-fases com *Mystery Ball* do Nível 12 (`BR-013`, `RF-012`).
 
 ## Arquivos Criados / Atualizados
 
-- `src/game/levels.js` *(atualizado: `hasSavedProgress`, `createProgressForLevel`)*
-- `index.html` *(atualizado: `#btn-level-picker` no HUD e modal `#start-modal`)*
-- `src/style.css` *(atualizado: estilos glassmorphism do seletor, `.hud-level-btn`, chips de nível e responsividade `320px`)*
-- `src/main.js` *(atualizado: abertura do seletor no `init()`, botão "Continuar", troca de nível pelo HUD)*
-- `PRODUCT_SPEC.md`
-- `REQUIREMENTS.md`
-- `IMPLEMENTATION_PLAN.md`
+- `src/game/levels.js` *(atualizado: `buildMysteryMasks` aplicado em `resolveStageDescriptor` no Nível 12 Pro)*
 - `DEVELOPMENT_LOG.md`
 - `IMPLEMENTATION_STATUS.md`
 
 ## Validação
 
-- `node` tests (`TASK-014`): aprovado (`ALL_LEVEL_PICKER_TESTS_PASSED` — níveis 1–12, Expert procedural, Ultra `14+` tubos/mystery, preservação de preferências de áudio e `hasSavedProgress` com mock `localStorage`).
+- `node` tests (Nível 12 Pro): aprovado (`PRO_35_OK | mystery=16/35 (45.7%) | singleEmpty=21/35` — todas as 16 partidas `mystery` agora possuem esferas ocultas reais abaixo do topo, determinismo validado e topo sempre visível).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros (0 erros).
-- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, 9 entradas em precache / 75.12 KiB; total HTML+CSS+JS = **18.46 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
+- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, 9 entradas em precache / 75.15 KiB; total HTML+CSS+JS = **18.48 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
 
 ## HANDOFF — Ponto de Retomada
 

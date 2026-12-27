@@ -9,6 +9,7 @@
 
 import { BALL_COLORS, TUBE_CAPACITY, isBallColor } from './state.js';
 import {
+  buildMysteryMasks,
   createSeededRng,
   generateStandardInfiniteLevel,
   generateUltraLevel,
@@ -579,12 +580,21 @@ export function resolveStageDescriptor(progress) {
     const isProLevel = levelNumber === 12;
     const singleEmpty = tubes.filter((tube) => tube.length === 0).length === 1;
 
-    // Para o Nível 12 (Pro), calculamos o estado de mystery a partir da seed determinística da sub-fase.
+    // Para o Nível 12 (Pro), calculamos o estado de mystery e as máscaras a partir da seed determinística da sub-fase.
     let mystery = false;
+    /** @type {number | null} */
+    let seed = null;
+    /** @type {readonly TubeHiddenMask[]} */
+    let hiddenMasks = visibleMasksFor(tubes);
     if (isProLevel) {
-      const stageSeed = (0x51b31200 + stageIndex * 101) >>> 0;
-      const rng = createSeededRng(stageSeed);
+      seed = (0x51b31200 + stageIndex * 101) >>> 0;
+      const rng = createSeededRng(seed);
       mystery = rng() < 0.4;
+      if (mystery) {
+        hiddenMasks = Object.freeze(
+          buildMysteryMasks(tubes, rng, true, 'standard')
+        );
+      }
     }
 
     return Object.freeze({
@@ -593,12 +603,12 @@ export function resolveStageDescriptor(progress) {
       stageIndex,
       stageCount,
       isProcedural: false,
-      seed: isProLevel ? (0x51b31200 + stageIndex * 101) >>> 0 : null,
+      seed,
       mode: 'standard',
       mystery,
       singleEmpty,
       tubes,
-      hiddenMasks: visibleMasksFor(tubes),
+      hiddenMasks,
     });
   }
 
