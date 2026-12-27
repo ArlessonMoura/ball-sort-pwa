@@ -286,6 +286,7 @@ function fitBoardToStage() {
    * @type {{
    *   rows: number,
    *   cols: number,
+   *   waste: number,
    *   ball: number,
    *   padX: number,
    *   padTop: number,
@@ -304,7 +305,7 @@ function fitBoardToStage() {
 
   for (let rows = 1; rows <= Math.min(4, tubeCount); rows += 1) {
     const cols = Math.ceil(tubeCount / rows);
-    // Evita fileiras excessivamente estreitas em telas de 320px.
+    // Evita fileiras excessivamente estreitas quando há muitos tubos (ex.: 14+ tubos).
     if (cols > 6 && tubeCount >= 13 && rows < 3) {
       continue;
     }
@@ -327,31 +328,36 @@ function fitBoardToStage() {
     const coefH = 4 * rows + liftRatio * (1 + (rows - 1) * 0.78);
     const maxBallH = (stageH - rows * extraH - (rows - 1) * interRowMin) / coefH;
     let ball = Math.floor(Math.min(maxBallW, maxBallH, 52));
-    if (ball < 16) {
+    if (ball < 12) {
       continue;
     }
 
     let ballLift = Math.floor(ball * liftRatio);
     let rowGap = Math.floor(interRowMin + ballLift * 0.78);
     let totalH = ballLift + rows * (ball * 4 + extraH) + (rows - 1) * rowGap;
-    while (ball > 16 && totalH > stageH) {
+    while (ball > 12 && totalH > stageH) {
       ball -= 1;
       ballLift = Math.floor(ball * liftRatio);
       rowGap = Math.floor(interRowMin + ballLift * 0.78);
       totalH = ballLift + rows * (ball * 4 + extraH) + (rows - 1) * rowGap;
     }
-    const tubeW = ball + extraW;
-    const maxWidth = Math.ceil(cols * tubeW + (cols - 1) * colGap + 2);
 
+    const tubeW = ball + extraW;
+    const maxWidth = Math.ceil(cols * tubeW + (cols - 1) * colGap + 4);
+    const waste = rows * cols - tubeCount;
+
+    // Prioriza maior tamanho de esfera; em empate (±1px), prefere menos fileiras (mais horizontal) e menos sobra.
     const isBetter =
       !best ||
       ball > best.ball + 1 ||
-      (Math.abs(ball - best.ball) <= 1 && cols < best.cols);
+      (Math.abs(ball - best.ball) <= 1 &&
+        (rows < best.rows || (rows === best.rows && waste < best.waste)));
 
     if (isBetter) {
       best = {
         rows,
         cols,
+        waste,
         ball,
         padX,
         padTop,

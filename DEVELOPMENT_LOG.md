@@ -1,5 +1,31 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-27 — Correção Definitiva: Tubos 100% Responsivos e Layout Horizontal-First
+
+### Contexto
+
+Screenshots reais revelaram dois problemas após a primeira tentativa de ajuste: (1) no **Ultra (14 tubos)** os tubos permaneciam gigantes e quebravam em `4+4+4+2` estourando o HUD e a base; (2) no **Nível 1 (3 tubos)** os tubos empilhavam em `3×1` vertical.
+
+### Causas Raiz Identificadas
+
+1. **Armadilha de `calc()` em `:root`:** `--tube-width` e `--tube-height` eram pré-calculados em `:root` com `--ball-size: 52px`; quando `#board` sobrescrevia `--ball-size` em JS, os tubos **não** encolhiam e continuavam com dimensões fixas de `:root`.
+2. **Tie-breaker vertical em `fitBoardToStage()`:** a regra `cols < best.cols` escolhia a coluna mais estreita em empates (`3×1` em vez de `1×3` quando ambos atingiam `52px`).
+3. **Especificidade em `.board[data-density='compact']`:** `max-width: 490px` literal sobrescrevia `var(--board-max-width)`.
+
+### Alterações
+
+- `src/style.css`: removidos `--tube-width`/`--tube-height` de `:root`; cálculo movido diretamente para `.tube` (`--_tube-w` e `--_tube-h`), adicionado `flex: 0 0 auto`, reflexo proporcional em `::after` e `max-width: var(--board-max-width, 490px)` em `compact`.
+- `src/main.js`: `fitBoardToStage()` atualizado para priorizar maior esfera, depois **menos fileiras** (`rows < best.rows` — horizontal-first) e menor sobra (`waste`), com margem extra de `4px` no `maxWidth` e piso `12px`.
+
+### Resultado
+
+Validado em matriz de 6 viewports (`320×568`, `320×460`, `360×640`, `390×844`, `520×720`, `520×900`) para `3..16` tubos (`ALL_HORIZONTAL_AND_FIT_TESTS_PASSED`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**19.41 kB gzip**).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-27 — Correção de Responsividade e Overflow no iPhone SE 1ª Geração (`320×568`)
 
 ### Contexto
