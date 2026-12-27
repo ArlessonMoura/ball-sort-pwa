@@ -83,7 +83,7 @@ function resolveLiftDistance(ballEl) {
   }
 
   const height = ballEl.getBoundingClientRect().height;
-  return height > 0 ? height * 0.92 : 42;
+  return height > 0 ? height * 0.68 : 0;
 }
 
 /**
@@ -158,11 +158,13 @@ export async function animateSelect(ballEl, options = {}) {
   cancelActiveAnimations(ballEl);
   ballEl.classList.add('is-selected');
 
+  const overshoot = liftPx * 0.12;
+
   await runAnimation(
     ballEl,
     [
       { transform: `translate3d(0, ${fromY}px, 0) scale(1, 1)` },
-      { transform: `translate3d(0, ${targetY - 5}px, 0) scale(0.95, 1.07)`, offset: 0.65 },
+      { transform: `translate3d(0, ${targetY - overshoot}px, 0) scale(0.95, 1.07)`, offset: 0.65 },
       { transform: `translate3d(0, ${targetY}px, 0) scale(1, 1)` },
     ],
     {
@@ -189,13 +191,17 @@ export async function animateDeselect(ballEl, options = {}) {
     return;
   }
 
+  const ballHeight = ballEl.getBoundingClientRect().height;
+  const microDip = ballHeight * 0.03;
+  const microSquash = ballHeight * 0.05;
+
   await runAnimation(
     ballEl,
     [
       { transform: `translate3d(0, ${fromY}px, 0) scale(1, 1)` },
-      { transform: 'translate3d(0, 1px, 0) scale(0.95, 1.06)', offset: 0.62 },
-      { transform: 'translate3d(0, 2px, 0) scale(1.1, 0.89)', offset: 0.82 },
-      { transform: 'translate3d(0, 0px, 0) scale(1, 1)' },
+      { transform: `translate3d(0, ${microDip}px, 0) scale(0.95, 1.06)`, offset: 0.62 },
+      { transform: `translate3d(0, ${microSquash}px, 0) scale(1.1, 0.89)`, offset: 0.82 },
+      { transform: 'translate3d(0, 0, 0) scale(1, 1)' },
     ],
     {
       duration,
@@ -222,8 +228,11 @@ function buildTransferKeyframes(
   targetAboveY,
   endX,
   endY,
-  arcExtraPx
+  arcExtraPx,
+  ballHeight
 ) {
+  const squashOffset = ballHeight * 0.045;
+  const reboundOffset = ballHeight * 0.03;
   /** @type {Keyframe[]} */
   const keyframes = [
     {
@@ -267,11 +276,11 @@ function buildTransferKeyframes(
       offset: 0.87,
     },
     {
-      transform: `translate3d(${endX}px, ${endY + 2}px, 0) scale(1.16, 0.84)`,
+      transform: `translate3d(${endX}px, ${endY + squashOffset}px, 0) scale(1.16, 0.84)`,
       offset: 0.93,
     },
     {
-      transform: `translate3d(${endX}px, ${endY - 1.5}px, 0) scale(0.96, 1.05)`,
+      transform: `translate3d(${endX}px, ${endY - reboundOffset}px, 0) scale(0.96, 1.05)`,
       offset: 0.97,
     },
     {
@@ -317,11 +326,11 @@ export async function animateTransfer(ballEl, fromTubeEl, toTubeEl, options = {}
     const targetRect = placeholder.getBoundingClientRect();
     const fromRimY = fromTubeEl.getBoundingClientRect().top;
     const toRimY = toTubeEl.getBoundingClientRect().top;
-    const ballHeight = baseRect.height || visualStartRect.height || 44;
+    const ballHeight = baseRect.height || visualStartRect.height;
 
     const endX = targetRect.left - baseRect.left;
     const endY = targetRect.top - baseRect.top;
-    const clearance = options.clearancePx ?? Math.max(18, ballHeight * 0.45);
+    const clearance = options.clearancePx ?? ballHeight * 0.45;
 
     const fromExitViewportY = fromRimY - ballHeight - clearance;
     const toEntryViewportY = toRimY - ballHeight - clearance;
@@ -329,7 +338,10 @@ export async function animateTransfer(ballEl, fromTubeEl, toTubeEl, options = {}
     const targetAboveY = Math.min(endY, toEntryViewportY - baseRect.top);
 
     const distance = Math.hypot(endX - startX, endY - startY);
-    const arcExtraPx = Math.min(48, Math.max(14, distance * 0.14));
+    const arcExtraPx = Math.min(
+      ballHeight * 1.1,
+      Math.max(ballHeight * 0.32, distance * 0.14)
+    );
     const duration =
       options.durationMs ??
       Math.round(
@@ -350,7 +362,8 @@ export async function animateTransfer(ballEl, fromTubeEl, toTubeEl, options = {}
       targetAboveY,
       endX,
       endY,
-      arcExtraPx
+      arcExtraPx,
+      ballHeight
     );
 
     await runAnimation(ballEl, keyframes, {
@@ -376,7 +389,8 @@ export async function animateTransfer(ballEl, fromTubeEl, toTubeEl, options = {}
  * @returns {Promise<void>}
  */
 export async function animateInvalidShake(element, options = {}) {
-  const amp = options.amplitudePx ?? 7;
+  const rectWidth = element.getBoundingClientRect().width;
+  const amp = options.amplitudePx ?? Math.max(2, rectWidth * 0.12);
   const duration = options.durationMs ?? DEFAULT_DURATIONS.shake;
 
   cancelActiveAnimations(element);

@@ -14,7 +14,7 @@
 ## Progresso
 
 - **Versão vigente no código:** **v2.2 Completa**
-- **Última tarefa concluída:** Correção definitiva de `--tube-width`/`--tube-height` em `.tube` e preenchimento horizontal-first em `fitBoardToStage()` (`src/style.css`, `src/main.js`)
+- **Última tarefa concluída:** Auditoria e refatoração de responsividade 100% proporcional em todo o código (`src/style.css`, `src/main.js`, `src/juice/animator.js`, `src/juice/particles.js`)
 - **Tarefa atual:** Nenhuma (todas as melhorias concluídas)
 
 ## Tarefas Concluídas
@@ -25,20 +25,24 @@
 - [x] TASK-Visual-Juice — Paleta Neon / Elétrica de Altíssimo Contraste e desaceleração graciosa da trajetória parabólica das esferas.
 - [x] TASK-014 — Seletor de nível inicial na abertura do app e via botão de nível no HUD (`BR-017`, `RF-015`).
 - [x] Fix Pro Mystery Ball — Geração real de `hiddenMasks` via `buildMysteryMasks` nas sub-fases com *Mystery Ball* do Nível 12 (`BR-013`, `RF-012`).
-- [x] Fix Responsividade iPhone SE 1ª Gen & Preenchimento Horizontal — Remoção de `--tube-width`/`--tube-height` pré-calculados em `:root` (agora `--_tube-w`/`--_tube-h` calculados diretamente em `.tube`), correção de `max-width` em `[data-density='compact']`, ordem `@media` (`360px` → `320px`), `z-index` do HUD e tie-breaker horizontal-first (`rows < best.rows`) em `fitBoardToStage()`.
+- [x] Fix Responsividade Total (100% proporcional) — Eliminados valores fixos em `px` de layout/sizing em `style.css` (substituídos por `clamp`, `rem`, `em`, `%`, `dvh`, `vw` e `calc(var(--ball-size) * ...)`), `fitBoardToStage()` simplificado para razões puras de `ball`, e deslocamentos/partículas em `animator.js` e `particles.js` escalados proporcionalmente ao tubo/esfera/viewport.
 
 ## Arquivos Criados / Atualizados
 
-- `src/style.css` *(atualizado: `--_tube-w`/`--_tube-h` calculados em `.tube`, `flex: 0 0 auto`, reflexo proporcional em `::after`, `max-width: var(--board-max-width)` em `compact`)*
-- `src/main.js` *(atualizado: `fitBoardToStage()` com tie-breaker horizontal-first `rows < best.rows`, menos sobra `waste` e piso de segurança `12px`)*
+- `src/style.css` *(refatorado: zero `px` fixos de layout; removidos breakpoints frágeis em `px`; tudo deriva de `clamp`/`rem`/`dvh`/`vw` e `--ball-size`)*
+- `src/main.js` *(refatorado: `fitBoardToStage()` 100% em frações puras de `ball`, tie-breaker horizontal-first)*
+- `src/juice/animator.js` *(refatorado: overshoot, squash, rebound, clearance, arco e shake proporcionais à altura da esfera / largura do tubo)*
+- `src/juice/particles.js` *(refatorado: tamanho, raio de explosão e gravidade proporcionais ao tubo/viewport)*
 - `DEVELOPMENT_LOG.md`
 - `IMPLEMENTATION_STATUS.md`
 
 ## Validação
 
-- `node` responsive matrix (`3..16` tubos em `320×568`, `320×460`, `360×640`, `390×844`, `520×720` e `520×900`): aprovado (`ALL_HORIZONTAL_AND_FIT_TESTS_PASSED`) — `3` tubos sempre `1×3` horizontal; `14` tubos sempre `3×5` (`5+5+4`); `16` tubos sempre `3×6`; **0 px overflow**.
+- Auditoria `grep` em `src/style.css`: **zero** medidas fixas de layout em `px` (restam apenas `border-radius: 999px` para pílulas, bordas finas `1px–2px` e `blur`/`box-shadow`).
+- Matriz proporcional em Node (`3..16` tubos × 6 viewports `320×460` a `520×900`): aprovado (`ALL_PROPORTIONAL_TESTS_PASSED`).
+- Smoke tests em Node (`animator.js` e `particles.js`): aprovado (`JUICE_PROPORTIONAL_TESTS_OK`).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros (0 erros).
-- `npm run build`: aprovado (`dist/` gerado com `manifest.webmanifest`, `sw.js`, 9 entradas em precache / 78.02 KiB; total HTML+CSS+JS = **19.41 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
+- `npm run build`: aprovado (`dist/` com `manifest.webmanifest`, `sw.js`, 9 entradas / 77.24 KiB; total HTML+CSS+JS = **19.26 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
 
 ## HANDOFF — Ponto de Retomada
 

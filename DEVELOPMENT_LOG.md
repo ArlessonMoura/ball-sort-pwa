@@ -1,5 +1,27 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-27 — Auditoria e Refatoração de Responsividade 100% Proporcional
+
+### Contexto
+
+Revisão completa de todo o código para eliminar medidas fixas de layout em `px` e garantir adaptação proporcional em qualquer viewport (`320×460` até desktop).
+
+### Alterações
+
+- `src/style.css`: substituídas todas as medidas fixas de layout/sizing (`.app-shell`, `.hud`, `.hud-btn`, `.hud-icon`, `.board`, `.tube`, `.tube::before`, `.tube::after`, `.start-card`, `.level-chip`, `.modal-card`, `.modal-badge`, `.modal-btn`) por `clamp()`, `rem`, `em`, `%`, `dvh`, `vw`, `min()` e frações `calc(var(--ball-size) * ...)`; removidos breakpoints frágeis em `px`.
+- `src/main.js`: `fitBoardToStage()` simplificado para frações puras de `ball` (`padXRatio`, `padTopRatio`, `padBottomRatio`, `ballGapRatio`, `borderRatio`, `lipOffsetRatio`, `liftRatio`, `colGapRatio`), mantendo tie-breaker horizontal-first e escrevendo apenas variáveis base (`--ball-size`, `--ball-lift`, `--board-col-gap`, `--board-max-width`).
+- `src/juice/animator.js`: overshoot, micro-dip, squash, rebound, clearance, arco e amplitude de tremor (`animateInvalidShake`) agora escalam proporcionalmente à altura da esfera / largura do tubo.
+- `src/juice/particles.js`: tamanho das partículas, distâncias e gravidade agora escalam proporcionalmente à largura do tubo (`burstAtTube`) ou dimensões da viewport (`burstAtPoint` / `burstVictory`).
+
+### Resultado
+
+Auditoria `grep` confirmou zero medidas fixas de layout em `px` em `src/style.css` (apenas `border-radius: 999px` para formato pílula, bordas finas e blur/sombras). Matriz de 6 viewports (`ALL_PROPORTIONAL_TESTS_PASSED`), smoke tests em `animator.js`/`particles.js` (`JUICE_PROPORTIONAL_TESTS_OK`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**19.26 kB gzip**).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-27 — Correção Definitiva: Tubos 100% Responsivos e Layout Horizontal-First
 
 ### Contexto

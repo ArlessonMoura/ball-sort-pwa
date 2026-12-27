@@ -265,9 +265,10 @@ function syncSoundButton(enabled) {
 }
 
 /**
- * Ajusta matematicamente o tamanho dos tubos, esferas e espaçamentos para que
- * todo o tabuleiro (incluindo folga de elevação) caiba dentro da área útil da
- * viewport — inclusive em iPhone SE 1ª geração (`320x568` / Safari `320x460`).
+ * Ajusta proporcionalmente o tabuleiro inteiro (esferas, tubos, bordas, gaps e
+ * folga de elevação) para caber exatamente na área útil da `.board-stage` em
+ * qualquer viewport (`320×460` até desktop). Todas as medidas internas derivam
+ * como frações exatas de `--ball-size`.
  */
 function fitBoardToStage() {
   const tubeCount = state.tubes.length;
@@ -277,10 +278,27 @@ function fitBoardToStage() {
 
   const stageRect = boardStageEl.getBoundingClientRect();
   const stageW = stageRect.width;
-  const stageH = stageRect.height - 6; // reserva inferior mínima
-  if (stageW < 120 || stageH < 120) {
+  const stageH = stageRect.height;
+  if (stageW <= 0 || stageH <= 0) {
     return;
   }
+
+  // Frações puras (100% proporcionais a `ball` — zero medidas fixas em px).
+  const padXRatio = 0.12;
+  const padTopRatio = 0.18;
+  const padBottomRatio = 0.14;
+  const ballGapRatio = 0.09;
+  const borderRatio = 0.04;
+  const lipOffsetRatio = 0.07; // 7% para cada lado
+  const liftRatio = 0.68;
+  const rowGapExtraRatio = 0.12;
+  const tubeWRatio = 1 + padXRatio * 2 + borderRatio * 2;
+  const tubeHRatio = 4 + ballGapRatio * 3 + padTopRatio + padBottomRatio + borderRatio;
+  const lipTotalRatio = lipOffsetRatio * 2;
+
+  const usableH = stageH * 0.96; // folga inferior proporcional (4%)
+  const usableW = stageW * 0.98; // folga lateral proporcional (2%)
+  const maxBallCap = Math.min(stageW * 0.15, stageH * 0.14);
 
   /**
    * @type {{
@@ -288,16 +306,8 @@ function fitBoardToStage() {
    *   cols: number,
    *   waste: number,
    *   ball: number,
-   *   padX: number,
-   *   padTop: number,
-   *   padBottom: number,
-   *   borderW: number,
-   *   ballGap: number,
-   *   colGap: number,
-   *   rowGap: number,
+   *   colGapRatio: number,
    *   ballLift: number,
-   *   lipOffset: number,
-   *   lipHeight: number,
    *   maxWidth: number,
    * } | null}
    */
@@ -305,52 +315,33 @@ function fitBoardToStage() {
 
   for (let rows = 1; rows <= Math.min(4, tubeCount); rows += 1) {
     const cols = Math.ceil(tubeCount / rows);
-    // Evita fileiras excessivamente estreitas quando há muitos tubos (ex.: 14+ tubos).
     if (cols > 6 && tubeCount >= 13 && rows < 3) {
       continue;
     }
 
-    const padX = cols >= 6 ? 3 : cols >= 5 ? 4 : 6;
-    const borderW = cols >= 6 ? 1.5 : 2;
-    const ballGap = rows >= 3 ? 2.5 : 4;
-    const padTop = rows >= 3 ? 5 : 8;
-    const padBottom = rows >= 3 ? 5 : 7;
-    const colGap = cols >= 6 ? 5 : cols >= 5 ? 7 : 10;
-    const lipOffset = cols >= 6 ? -2 : cols >= 5 ? -2.5 : -3.5;
-    const lipHeight = rows >= 3 ? 7 : 9;
-    const lipExtra = Math.abs(lipOffset) * 2;
-    const extraW = padX * 2 + borderW * 2;
-    const extraH = ballGap * 3 + padTop + padBottom + borderW;
-    const liftRatio = 0.68;
-    const interRowMin = rows >= 3 ? 6 : 8;
+    const colGapRatio = cols >= 6 ? 0.18 : 0.24;
+    const rowGapRatio = liftRatio * 0.85 + rowGapExtraRatio;
 
-    const maxBallW = (stageW - lipExtra - (cols - 1) * colGap) / cols - extraW;
-    const coefH = 4 * rows + liftRatio * (1 + (rows - 1) * 0.78);
-    const maxBallH = (stageH - rows * extraH - (rows - 1) * interRowMin) / coefH;
-    let ball = Math.floor(Math.min(maxBallW, maxBallH, 52));
-    if (ball < 12) {
+    const widthFactor = cols * tubeWRatio + (cols - 1) * colGapRatio + lipTotalRatio;
+    const heightFactor = liftRatio + rows * tubeHRatio + (rows - 1) * rowGapRatio;
+
+    const rawBall = Math.min(usableW / widthFactor, usableH / heightFactor, maxBallCap);
+    const ball = Math.floor(rawBall * 10) / 10;
+    if (ball <= 0) {
       continue;
     }
 
-    let ballLift = Math.floor(ball * liftRatio);
-    let rowGap = Math.floor(interRowMin + ballLift * 0.78);
-    let totalH = ballLift + rows * (ball * 4 + extraH) + (rows - 1) * rowGap;
-    while (ball > 12 && totalH > stageH) {
-      ball -= 1;
-      ballLift = Math.floor(ball * liftRatio);
-      rowGap = Math.floor(interRowMin + ballLift * 0.78);
-      totalH = ballLift + rows * (ball * 4 + extraH) + (rows - 1) * rowGap;
-    }
-
-    const tubeW = ball + extraW;
-    const maxWidth = Math.ceil(cols * tubeW + (cols - 1) * colGap + 4);
+    const ballLift = ball * liftRatio;
+    const tubeW = ball * tubeWRatio;
+    const colGap = ball * colGapRatio;
+    const maxWidth = cols * tubeW + (cols - 1) * colGap + ball * 0.08;
     const waste = rows * cols - tubeCount;
 
-    // Prioriza maior tamanho de esfera; em empate (±1px), prefere menos fileiras (mais horizontal) e menos sobra.
+    // Prioriza maior tamanho de esfera; em empate (~2%), prefere menos fileiras (mais horizontal) e menos sobra.
     const isBetter =
       !best ||
-      ball > best.ball + 1 ||
-      (Math.abs(ball - best.ball) <= 1 &&
+      ball > best.ball * 1.02 ||
+      (Math.abs(ball - best.ball) <= best.ball * 0.02 &&
         (rows < best.rows || (rows === best.rows && waste < best.waste)));
 
     if (isBetter) {
@@ -359,16 +350,8 @@ function fitBoardToStage() {
         cols,
         waste,
         ball,
-        padX,
-        padTop,
-        padBottom,
-        borderW,
-        ballGap,
-        colGap,
-        rowGap,
+        colGapRatio,
         ballLift,
-        lipOffset,
-        lipHeight,
         maxWidth,
       };
     }
@@ -378,20 +361,15 @@ function fitBoardToStage() {
     return;
   }
 
-  // Aplica no #board (vence fallbacks [data-density]) e sincroniza --ball-lift no palco.
+  // Aplica apenas variáveis base; tubo, borda, gaps e reflexo derivam em CSS via calc().
   const targetStyle = boardEl.style;
   boardStageEl.style.setProperty('--ball-lift', `${best.ballLift}px`);
   targetStyle.setProperty('--ball-size', `${best.ball}px`);
-  targetStyle.setProperty('--ball-gap', `${best.ballGap}px`);
-  targetStyle.setProperty('--tube-pad-x', `${best.padX}px`);
-  targetStyle.setProperty('--tube-pad-top', `${best.padTop}px`);
-  targetStyle.setProperty('--tube-pad-bottom', `${best.padBottom}px`);
-  targetStyle.setProperty('--tube-border-w', `${best.borderW}px`);
   targetStyle.setProperty('--ball-lift', `${best.ballLift}px`);
-  targetStyle.setProperty('--board-col-gap', `${best.colGap}px`);
-  targetStyle.setProperty('--board-row-gap', `${best.rowGap}px`);
-  targetStyle.setProperty('--tube-lip-offset', `${best.lipOffset}px`);
-  targetStyle.setProperty('--tube-lip-height', `${best.lipHeight}px`);
+  targetStyle.setProperty(
+    '--board-col-gap',
+    `calc(var(--ball-size) * ${best.colGapRatio})`
+  );
   targetStyle.setProperty('--board-max-width', `${best.maxWidth}px`);
 }
 

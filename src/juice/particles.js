@@ -157,13 +157,17 @@ export async function burstAtPoint(originX, originY, options = {}) {
     return;
   }
 
+  const viewportRef = Math.min(
+    globalThis.innerWidth || 360,
+    globalThis.innerHeight || 640
+  );
   const count = options.count ?? 20;
   const colors =
     options.colors && options.colors.length > 0 ? options.colors : GOLD_COLORS;
-  const minDistance = options.minDistance ?? 44;
-  const maxDistance = options.maxDistance ?? 116;
+  const minDistance = options.minDistance ?? viewportRef * 0.11;
+  const maxDistance = options.maxDistance ?? viewportRef * 0.3;
   const baseDuration = options.durationMs ?? 720;
-  const gravityPx = options.gravityPx ?? 90;
+  const gravityPx = options.gravityPx ?? viewportRef * 0.24;
   const spreadRad = options.spreadRad ?? Math.PI * 1.25;
   const baseAngleRad = options.baseAngleRad ?? -Math.PI / 2;
 
@@ -175,7 +179,7 @@ export async function burstAtPoint(originX, originY, options = {}) {
 
   try {
     for (let i = 0; i < count; i += 1) {
-      const size = randomBetween(5, 10);
+      const size = randomBetween(viewportRef * 0.014, viewportRef * 0.026);
       const color = colors[i % colors.length];
       const isDiamond = i % 3 === 0;
       const particle = createParticleElement(originX, originY, size, color, isDiamond);
@@ -252,7 +256,8 @@ export async function burstAtPoint(originX, originY, options = {}) {
 export async function burstAtTube(tubeEl, options = {}) {
   const rect = tubeEl.getBoundingClientRect();
   const originX = rect.left + rect.width / 2;
-  const originY = rect.top + Math.min(28, rect.height * 0.14);
+  const originY = rect.top + rect.height * 0.14;
+  const scaleRef = rect.width;
 
   const accent =
     options.colorKey && options.colorKey in BALL_PARTICLE_COLORS
@@ -266,10 +271,10 @@ export async function burstAtTube(tubeEl, options = {}) {
   await burstAtPoint(originX, originY, {
     count: options.count ?? 22,
     colors,
-    minDistance: options.minDistance ?? 40,
-    maxDistance: options.maxDistance ?? 112,
+    minDistance: options.minDistance ?? scaleRef * 0.65,
+    maxDistance: options.maxDistance ?? scaleRef * 1.9,
     durationMs: options.durationMs ?? 720,
-    gravityPx: options.gravityPx ?? 96,
+    gravityPx: options.gravityPx ?? scaleRef * 1.6,
     spreadRad: options.spreadRad ?? Math.PI * 1.15,
     baseAngleRad: options.baseAngleRad ?? -Math.PI / 2,
   });
@@ -331,6 +336,8 @@ export async function burstVictory(anchorEl = null, options = {}) {
     },
   ];
 
+  const victoryScale = Math.min(rect.width, rect.height);
+
   await Promise.all(
     waves.map(async (wave) => {
       if (wave.delayMs > 0) {
@@ -340,10 +347,10 @@ export async function burstVictory(anchorEl = null, options = {}) {
       await burstAtPoint(wave.x, wave.y, {
         count: countPerWave,
         colors: VICTORY_COLORS,
-        minDistance: 64,
-        maxDistance: 170,
+        minDistance: victoryScale * 0.16,
+        maxDistance: victoryScale * 0.44,
         durationMs,
-        gravityPx: 140,
+        gravityPx: victoryScale * 0.34,
         spreadRad: Math.PI * 1.9,
         baseAngleRad: -Math.PI / 2,
       });
