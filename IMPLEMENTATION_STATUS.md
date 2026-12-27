@@ -14,7 +14,7 @@
 ## Progresso
 
 - **Versão vigente no código:** **v2.2 Completa**
-- **Última tarefa concluída:** Auditoria e refatoração de responsividade 100% proporcional em todo o código (`src/style.css`, `src/main.js`, `src/juice/animator.js`, `src/juice/particles.js`)
+- **Última tarefa concluída:** Eliminação de quebra subpixel em `flex-wrap` via fileiras explícitas `.board-row` (`flex-wrap: nowrap`) (`src/style.css`, `src/main.js`)
 - **Tarefa atual:** Nenhuma (todas as melhorias concluídas)
 
 ## Tarefas Concluídas
@@ -25,24 +25,21 @@
 - [x] TASK-Visual-Juice — Paleta Neon / Elétrica de Altíssimo Contraste e desaceleração graciosa da trajetória parabólica das esferas.
 - [x] TASK-014 — Seletor de nível inicial na abertura do app e via botão de nível no HUD (`BR-017`, `RF-015`).
 - [x] Fix Pro Mystery Ball — Geração real de `hiddenMasks` via `buildMysteryMasks` nas sub-fases com *Mystery Ball* do Nível 12 (`BR-013`, `RF-012`).
-- [x] Fix Responsividade Total (100% proporcional) — Eliminados valores fixos em `px` de layout/sizing em `style.css` (substituídos por `clamp`, `rem`, `em`, `%`, `dvh`, `vw` e `calc(var(--ball-size) * ...)`), `fitBoardToStage()` simplificado para razões puras de `ball`, e deslocamentos/partículas em `animator.js` e `particles.js` escalados proporcionalmente ao tubo/esfera/viewport.
+- [x] Fix Responsividade Total (100% proporcional) — Eliminados valores fixos em `px` de layout/sizing em `style.css` (`clamp`, `rem`, `em`, `%`, `dvh`, `vw`, `calc(var(--ball-size) * ...)`), `fitBoardToStage()` em frações puras, e deslocamentos/partículas escalados proporcionalmente.
+- [x] Fix Quebra Subpixel em Breakpoints (`378×616`) — Substituído `flex-wrap: wrap` + `max-width` por fileiras explícitas `.board-row` (`flex-wrap: nowrap`) e cálculo de pior caso para bordas (`2px`) em `fitBoardToStage()`.
 
 ## Arquivos Criados / Atualizados
 
-- `src/style.css` *(refatorado: zero `px` fixos de layout; removidos breakpoints frágeis em `px`; tudo deriva de `clamp`/`rem`/`dvh`/`vw` e `--ball-size`)*
-- `src/main.js` *(refatorado: `fitBoardToStage()` 100% em frações puras de `ball`, tie-breaker horizontal-first)*
-- `src/juice/animator.js` *(refatorado: overshoot, squash, rebound, clearance, arco e shake proporcionais à altura da esfera / largura do tubo)*
-- `src/juice/particles.js` *(refatorado: tamanho, raio de explosão e gravidade proporcionais ao tubo/viewport)*
+- `src/style.css` *(atualizado: `.board` em coluna com `.board-row` `flex-wrap: nowrap`)*
+- `src/main.js` *(atualizado: `layoutTubeRows(cols)` agrupando exatamente `cols` tubos por `.board-row` e reserva de pior caso de borda `2px`)*
 - `DEVELOPMENT_LOG.md`
 - `IMPLEMENTATION_STATUS.md`
 
 ## Validação
 
-- Auditoria `grep` em `src/style.css`: **zero** medidas fixas de layout em `px` (restam apenas `border-radius: 999px` para pílulas, bordas finas `1px–2px` e `blur`/`box-shadow`).
-- Matriz proporcional em Node (`3..16` tubos × 6 viewports `320×460` a `520×900`): aprovado (`ALL_PROPORTIONAL_TESTS_PASSED`).
-- Smoke tests em Node (`animator.js` e `particles.js`): aprovado (`JUICE_PROPORTIONAL_TESTS_OK`).
+- Varredura exaustiva em Node: **`51.352` combinações `(w, h, n)`** (`w = 280..540`, `h = 380..920`, `n = 3..16`) — **ZERO overflow** (`304×616` e `378×616` ambos `3×5` com `ball=31.1px`).
 - `npx tsc -p jsconfig.json --noEmit`: aprovado sem erros (0 erros).
-- `npm run build`: aprovado (`dist/` com `manifest.webmanifest`, `sw.js`, 9 entradas / 77.24 KiB; total HTML+CSS+JS = **19.26 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
+- `npm run build`: aprovado (`dist/` com `manifest.webmanifest`, `sw.js`, 9 entradas / 77.76 KiB; total HTML+CSS+JS = **19.38 kB gzip**, abaixo de `100 KB gzip` da `RNF-005`).
 
 ## HANDOFF — Ponto de Retomada
 

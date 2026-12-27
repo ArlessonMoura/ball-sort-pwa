@@ -119,6 +119,9 @@ const boardStageEl = /** @type {HTMLElement} */ (
 /** @type {HTMLButtonElement[]} */
 let tubeEls = [];
 
+/** @type {number} */
+let currentCols = 0;
+
 /** @type {ReturnType<typeof setTimeout> | null} */
 let victoryTimerId = null;
 
@@ -265,10 +268,46 @@ function syncSoundButton(enabled) {
 }
 
 /**
+ * Reorganiza os elementos `.tube` existentes em fileiras explícitas `.board-row`
+ * com `flex-wrap: nowrap`, tornando matematicamente impossível qualquer quebra
+ * indesejada por arredondamento subpixel do navegador.
+ * @param {number} cols
+ */
+function layoutTubeRows(cols) {
+  if (tubeEls.length === 0) {
+    boardEl.replaceChildren();
+    currentCols = 0;
+    return;
+  }
+
+  const safeCols = Math.max(1, Math.min(tubeEls.length, cols));
+  if (
+    safeCols === currentCols &&
+    boardEl.firstElementChild?.classList.contains('board-row')
+  ) {
+    return;
+  }
+
+  currentCols = safeCols;
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < tubeEls.length; i += safeCols) {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'board-row';
+    const end = Math.min(tubeEls.length, i + safeCols);
+    for (let j = i; j < end; j += 1) {
+      rowEl.appendChild(tubeEls[j]);
+    }
+    fragment.appendChild(rowEl);
+  }
+  boardEl.replaceChildren(fragment);
+}
+
+/**
  * Ajusta proporcionalmente o tabuleiro inteiro (esferas, tubos, bordas, gaps e
  * folga de elevação) para caber exatamente na área útil da `.board-stage` em
  * qualquer viewport (`320×460` até desktop). Todas as medidas internas derivam
- * como frações exatas de `--ball-size`.
+ * como frações exatas de `--ball-size` e cada fileira é agrupada em `.board-row`
+ * (`flex-wrap: nowrap`) para eliminar quebras por arredondamento subpixel.
  */
 function fitBoardToStage() {
   const tubeCount = state.tubes.length;
@@ -283,17 +322,18 @@ function fitBoardToStage() {
     return;
   }
 
-  // Frações puras (100% proporcionais a `ball` — zero medidas fixas em px).
+  // Frações puras (100% proporcionais a `ball` — zero medidas fixas de layout).
   const padXRatio = 0.12;
   const padTopRatio = 0.18;
   const padBottomRatio = 0.14;
   const ballGapRatio = 0.09;
   const borderRatio = 0.04;
+  const maxBorderAllowance = 2; // pior caso do clamp(1.25px, 0.04*ball, 2px) em CSS
   const lipOffsetRatio = 0.07; // 7% para cada lado
   const liftRatio = 0.68;
   const rowGapExtraRatio = 0.12;
-  const tubeWRatio = 1 + padXRatio * 2 + borderRatio * 2;
-  const tubeHRatio = 4 + ballGapRatio * 3 + padTopRatio + padBottomRatio + borderRatio;
+  const tubeWRatio = 1 + padXRatio * 2;
+  const tubeHRatio = 4 + ballGapRatio * 3 + padTopRatio + padBottomRatio;
   const lipTotalRatio = lipOffsetRatio * 2;
 
   const usableH = stageH * 0.96; // folga inferior proporcional (4%)
@@ -308,7 +348,6 @@ function fitBoardToStage() {
    *   ball: number,
    *   colGapRatio: number,
    *   ballLift: number,
-   *   maxWidth: number,
    * } | null}
    */
   let best = null;
@@ -325,16 +364,20 @@ function fitBoardToStage() {
     const widthFactor = cols * tubeWRatio + (cols - 1) * colGapRatio + lipTotalRatio;
     const heightFactor = liftRatio + rows * tubeHRatio + (rows - 1) * rowGapRatio;
 
-    const rawBall = Math.min(usableW / widthFactor, usableH / heightFactor, maxBallCap);
+    // Desconta pior caso de borda (2px) para garantir zero estouro em qualquer DPR.
+    const widthAvail = usableW - cols * maxBorderAllowance * 2;
+    const heightAvail = usableH - rows * maxBorderAllowance;
+    if (widthAvail <= 0 || heightAvail <= 0) {
+      continue;
+    }
+
+    const rawBall = Math.min(widthAvail / widthFactor, heightAvail / heightFactor, maxBallCap);
     const ball = Math.floor(rawBall * 10) / 10;
     if (ball <= 0) {
       continue;
     }
 
     const ballLift = ball * liftRatio;
-    const tubeW = ball * tubeWRatio;
-    const colGap = ball * colGapRatio;
-    const maxWidth = cols * tubeW + (cols - 1) * colGap + ball * 0.08;
     const waste = rows * cols - tubeCount;
 
     // Prioriza maior tamanho de esfera; em empate (~2%), prefere menos fileiras (mais horizontal) e menos sobra.
@@ -352,7 +395,6 @@ function fitBoardToStage() {
         ball,
         colGapRatio,
         ballLift,
-        maxWidth,
       };
     }
   }
@@ -363,22 +405,26 @@ function fitBoardToStage() {
 
   // Aplica apenas variáveis base; tubo, borda, gaps e reflexo derivam em CSS via calc().
   const targetStyle = boardEl.style;
+  const borderW = Math.min(maxBorderAllowance, Math.max(1.25, best.ball * borderRatio));
   boardStageEl.style.setProperty('--ball-lift', `${best.ballLift}px`);
   targetStyle.setProperty('--ball-size', `${best.ball}px`);
   targetStyle.setProperty('--ball-lift', `${best.ballLift}px`);
+  targetStyle.setProperty('--tube-border-w', `${borderW.toFixed(2)}px`);
   targetStyle.setProperty(
     '--board-col-gap',
     `calc(var(--ball-size) * ${best.colGapRatio})`
   );
-  targetStyle.setProperty('--board-max-width', `${best.maxWidth}px`);
+
+  // Agrupa tubos nas fileiras exatas escolhidas — nunca quebra em subpixel.
+  layoutTubeRows(best.cols);
 }
 
 /**
  * Renderiza todos os tubos e esferas da partida atual aplicando densidade adaptativa (RF-001, RNF-003).
  */
 function renderBoard() {
-  const fragment = document.createDocumentFragment();
   tubeEls = [];
+  currentCols = 0;
 
   // Ajusta densidade do tabuleiro conforme contagem de tubos (ADR-006)
   const tubeCount = state.tubes.length;
@@ -403,10 +449,11 @@ function renderBoard() {
     }
 
     tubeEls.push(tubeEl);
-    fragment.appendChild(tubeEl);
   }
 
-  boardEl.replaceChildren(fragment);
+  // Insere inicialmente em fileiras (fitBoardToStage reagrupa exatamente após medir).
+  const initialCols = tubeCount >= 13 ? 5 : tubeCount >= 6 ? Math.ceil(tubeCount / 2) : tubeCount;
+  layoutTubeRows(initialCols);
 
   for (let i = 0; i < tubeEls.length; i += 1) {
     syncTubeVisualState(i);

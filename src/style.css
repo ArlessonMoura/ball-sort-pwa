@@ -443,13 +443,21 @@ button {
 
 .board {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--board-row-gap);
+  width: 100%;
+}
+
+.board-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: flex-end;
   justify-content: center;
-  align-content: center;
-  gap: var(--board-row-gap) var(--board-col-gap);
+  gap: var(--board-col-gap);
   width: 100%;
-  max-width: var(--board-max-width, min(100%, 30rem));
 }
 
 /* Adaptive Board Density fallbacks before JS measurement (ADR-006 / RNF-003) */

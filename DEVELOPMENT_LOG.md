@@ -1,5 +1,29 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-27 — Correção Definitiva de Quebra Subpixel em Breakpoints (`378×616`)
+
+### Contexto
+
+Em `304×616` o tabuleiro Ultra (`14` tubos) renderizava em `5+5+4` perfeitamente, mas em `378×616` (maior!) quebrava para `4+4+4+2` estourando o HUD e a base.
+
+### Causa Raiz
+
+O uso de `flex-wrap: wrap` + `max-width` dependia de margem subpixel mínima (`~2.48px` entre 5 tubos). Em certos valores de `ball`/DPR, o arredondamento de bordas e caixas no navegador ultrapassava `max-width` por fração de pixel e empurrava o 5º tubo para uma 4ª linha (`4+4+4+2`, `+33%` de altura).
+
+### Alterações
+
+- `src/style.css`: `.board` passou para `flex-direction: column` com fileiras explícitas `.board-row { flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: var(--board-col-gap); }`.
+- `src/main.js`: criada `layoutTubeRows(cols)` para agrupar exatamente `cols` tubos por `.board-row` (impossibilitando quebra indesejada); `fitBoardToStage()` passou a descontar o pior caso de borda (`2px`) antes de calcular `ball` e sincronizar `--tube-border-w`.
+
+### Resultado
+
+Varredura exaustiva em Node validou **`51.352` combinações `(w, h, n)`** (`w=280..540`, `h=380..920`, `n=3..16`) com **zero overflow** (`304×616` e `378×616` idênticos em `3×5` / `ball=31.1px`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**19.38 kB gzip**).
+
+### Documentos afetados
+
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
+
 ## 2026-12-27 — Auditoria e Refatoração de Responsividade 100% Proporcional
 
 ### Contexto
