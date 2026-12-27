@@ -239,6 +239,34 @@ button {
   min-width: 0;
 }
 
+.hud-level-btn {
+  align-items: flex-start;
+  text-align: left;
+  padding: 4px 8px 4px 2px;
+  border-radius: 14px;
+  transition: transform 140ms var(--ease-snappy), opacity 140ms ease;
+  will-change: transform, opacity;
+}
+
+.hud-level-btn:active {
+  transform: scale(0.95);
+  opacity: 0.85;
+}
+
+.hud-level-btn:focus-visible {
+  outline: 2px solid var(--accent-select);
+  outline-offset: 2px;
+}
+
+.hud-level-chevron {
+  width: 14px;
+  height: 14px;
+  margin-left: 1px;
+  color: var(--text-muted);
+  align-self: center;
+  flex-shrink: 0;
+}
+
 .hud-level-row {
   display: flex;
   align-items: baseline;
@@ -779,6 +807,163 @@ button {
 }
 
 /* ==========================================================================
+   Start / Level Selector Modal (RF-015, BR-017, RNF-001, RNF-008)
+   ========================================================================== */
+
+.start-overlay {
+  z-index: 90;
+  background: rgba(7, 9, 16, 0.78);
+}
+
+.start-card {
+  gap: 14px;
+  max-width: 360px;
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 18px 18px;
+  border-color: var(--glass-border-strong);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.start-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.start-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.start-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.start-continue-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 0.94rem;
+}
+
+.start-continue-btn[hidden] {
+  display: none;
+}
+
+.level-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.level-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.level-group-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-left: 2px;
+}
+
+.level-grid {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+}
+
+.level-grid--numbers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.level-grid--six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.level-grid--special {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.level-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 7px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 130ms var(--ease-snappy), opacity 130ms ease;
+  will-change: transform, opacity;
+}
+
+.level-chip:active {
+  transform: scale(0.93);
+  opacity: 0.85;
+}
+
+.level-chip:focus-visible {
+  outline: 2px solid var(--accent-select);
+  outline-offset: 2px;
+}
+
+.level-chip.is-current {
+  border-color: var(--accent-select);
+  background: rgba(125, 211, 252, 0.16);
+}
+
+.level-chip-num {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.level-chip-meta {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  line-height: 1.1;
+}
+
+.level-chip--pro {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.48);
+}
+
+.level-chip--expert {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(167, 139, 250, 0.52);
+}
+
+.level-chip--ultra {
+  background: linear-gradient(135deg, rgba(253, 224, 71, 0.22) 0%, rgba(251, 113, 133, 0.26) 100%);
+  border-color: rgba(251, 113, 133, 0.68);
+}
+
+.level-chip--ultra .level-chip-num {
+  color: #fde047;
+}
+
+/* ==========================================================================
    Victory Modal (RF-005, RNF-001)
    ========================================================================== */
 
@@ -929,6 +1114,21 @@ button {
     --board-col-gap: 6px;
     --board-row-gap: 20px;
   }
+
+  .start-card {
+    padding: 16px 12px 14px;
+    gap: 10px;
+  }
+
+  .level-chip {
+    min-height: 40px;
+    padding: 5px 4px;
+    border-radius: 11px;
+  }
+
+  .level-chip-num {
+    font-size: 0.86rem;
+  }
 }
 
 
@@ -951,6 +1151,8 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .hud-btn,
+  .hud-level-btn,
+  .level-chip,
   .tube,
   .modal-overlay,
   .modal-card,

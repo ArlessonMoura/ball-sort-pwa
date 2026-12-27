@@ -1,4 +1,29 @@
 # DEVELOPMENT_LOG.md
+
+## 2026-12-26 — Conclusão da TASK-014 (Seletor de Nível Inicial e Acesso pelo HUD)
+
+### Contexto
+
+Atendimento ao requisito de permitir que jogadores escolham em qual nível desejam começar ao abrir o jogo (sem obrigar jogadores experientes a passar pelo tutorial inicial), mantendo retomada rápida para quem já tem progresso salvo (`BR-017`, `RF-015`).
+
+### Alterações
+
+- `src/game/levels.js`: adicionadas as funções puras `hasSavedProgress()` e `createProgressForLevel(current, selection)` suportando níveis `1–11`, `Pro (12)`, `Expert ∞ (13+)` (`standard`) e atalho direto `Ultra` (`14+` tubos + *Mystery Mode*), preservando preferências de áudio/háptico.
+- `index.html`: transformado o indicador de nível do HUD em botão acessível (`#btn-level-picker`) e adicionado o modal `#start-modal` organizado em 3 faixas (`Iniciante · Tutorial`, `Intermediário · Evolução`, `Avançado · Desafio`) com botão `#btn-continue`.
+- `src/style.css`: estilização glassmorphism GPU-only (`transform`, `opacity`) para `.start-card`, `.level-grid`, `.level-chip` (destaques para `Pro`, `Expert ∞` e `Ultra`), `.hud-level-btn` e adaptação para telas de `320px` (`RNF-008`).
+- `src/main.js`: abertura do seletor no `init()` (com `Continuar` exibido quando há progresso salvo), troca de nível pelo HUD durante o jogo e persistência imediata da escolha.
+
+### Resultado
+
+`TASK-014` concluída e validada com testes Node (`ALL_LEVEL_PICKER_TESTS_PASSED`), `npx tsc -p jsconfig.json --noEmit` (0 erros) e `npm run build` (**18.46 kB gzip** total de HTML+CSS+JS, 9 entradas / 75.12 KiB em precache).
+
+### Documentos afetados
+
+- `PRODUCT_SPEC.md`
+- `REQUIREMENTS.md`
+- `IMPLEMENTATION_PLAN.md`
+- `IMPLEMENTATION_STATUS.md`
+- `DEVELOPMENT_LOG.md`
 ## 2026-12-26 — Refinamento Visual de Cores Neon/Elétricas e Suavização das Animações
 
 ### Contexto

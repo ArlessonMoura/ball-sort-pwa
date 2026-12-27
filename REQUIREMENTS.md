@@ -17,7 +17,8 @@
 | **RF-011** | Geração Procedural Infinita | BR-012, BR-014, BR-015 | A partir dos Níveis 11–12, novas partidas são geradas proceduralmente de forma infinita com `20%` de chance de **Nível Ultra** e, nos `80%` padrão, `40%` de chance de bolas ocultas e `40%` de chance de apenas `1` tubo livre. | Planejado (`TASK-010`, `TASK-011`) |
 | **RF-012** | Mecânica de Bolas Ocultas (*Mystery Mode*) | BR-006, BR-008, BR-013 | Esferas mascaradas são exibidas sem revelar a cor (visual + `aria-label`), são reveladas automaticamente ao chegarem ao topo do tubo e têm seu estado restaurado corretamente no Undo/Reset. | Planejado (`TASK-009`, `TASK-012`, `TASK-013`) |
 | **RF-013** | Modo Ultra (`14+` Tubos / `12+` Cores) | BR-014, BR-016 | Partidas Ultra exibem `14` ou mais tubos (`12+` cores distintas), bolas ocultas ativas, `1` ou `2` tubos vazios de manobra, badge `ULTRA` no HUD e layout adaptativo em retrato sem scroll. | Planejado (`TASK-009`, `TASK-010`, `TASK-012`) |
-| **RF-014** | Solucionabilidade e Determinismo por Seed | BR-015 | Toda partida procedural gerada (padrão ou Ultra) parte de algoritmo comprovadamente solucionável e reproduz exatamente o mesmo tabuleiro quando recarregada com a mesma `seed`. | Planejado (`TASK-010`, `TASK-011`) |
+| **RF-014** | Solucionabilidade e Determinismo por Seed | BR-015 | Toda partida procedural gerada (padrão ou Ultra) parte de algoritmo comprovadamente solucionável e reproduz exatamente o mesmo tabuleiro quando recarregada com a mesma `seed`. | Implementado |
+| **RF-015** | Seletor de Nível Inicial | BR-017 | Na abertura do app (e acessível via HUD durante o jogo), exibe seletor com Níveis 1–11, Pro (12), Expert ∞ e Ultra, além de botão "Continuar" quando houver progresso salvo, preservando preferências de áudio/háptico. | Implementado (`TASK-014`) |
 
 ## 2. Requisitos Não Funcionais (RNF)
 

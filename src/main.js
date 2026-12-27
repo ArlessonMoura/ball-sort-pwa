@@ -21,6 +21,8 @@ import {
 } from './game/state.js';
 import {
   advanceProgress,
+  createProgressForLevel,
+  hasSavedProgress,
   loadProgress,
   resolveStageDescriptor,
   saveAudioPreferences,
@@ -66,6 +68,12 @@ function requireElement(id) {
   return /** @type {T} */ (el);
 }
 
+/** @type {HTMLButtonElement} */
+const levelPickerBtn = requireElement('btn-level-picker');
+/** @type {HTMLElement} */
+const startModalEl = requireElement('start-modal');
+/** @type {HTMLButtonElement} */
+const continueBtn = requireElement('btn-continue');
 /** @type {HTMLElement} */
 const boardEl = requireElement('board');
 /** @type {HTMLElement} */
@@ -566,9 +574,107 @@ function handleNextLevel() {
 }
 
 /**
- * Inicializa preferências, fase persistida e listeners de interação.
+ * Formata o rótulo legível do nível/estágio atual para exibição no seletor.
+ * @param {StageDescriptor} descriptor
+ * @returns {string}
+ */
+function formatDescriptorLabel(descriptor) {
+  if (descriptor.levelNumber === 12) {
+    return `Pro (${descriptor.stageIndex + 1}/${descriptor.stageCount})`;
+  }
+  if (descriptor.mode === 'ultra') {
+    return 'Ultra';
+  }
+  if (descriptor.levelNumber >= 13) {
+    return 'Expert';
+  }
+  if (descriptor.stageCount > 1) {
+    return `Nível ${descriptor.levelNumber} (${descriptor.stageIndex + 1}/${descriptor.stageCount})`;
+  }
+  return `Nível ${descriptor.levelNumber}`;
+}
+
+/**
+ * Abre o seletor de nível inicial (na abertura do app ou via botão do HUD).
+ * @param {{ readonly showContinue?: boolean }} [options]
+ */
+function openStartModal(options = {}) {
+  closeVictoryModal();
+  const showContinue = Boolean(options.showContinue);
+
+  if (showContinue) {
+    continueBtn.hidden = false;
+    continueBtn.textContent = `Continuar · ${formatDescriptorLabel(currentDescriptor)}`;
+  } else {
+    continueBtn.hidden = true;
+  }
+
+  const chips = startModalEl.querySelectorAll('.level-chip');
+  for (const node of chips) {
+    if (!(node instanceof HTMLElement)) {
+      continue;
+    }
+    const lvl = Number.parseInt(node.dataset.level ?? '', 10);
+    const chipMode = node.dataset.mode;
+    const isCurrent =
+      showContinue &&
+      ((lvl === 13 && currentDescriptor.levelNumber >= 13 && chipMode === currentDescriptor.mode) ||
+        (lvl < 13 && lvl === currentDescriptor.levelNumber));
+    node.classList.toggle('is-current', isCurrent);
+    node.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+  }
+
+  startModalEl.hidden = false;
+  startModalEl.setAttribute('aria-hidden', 'false');
+
+  requestAnimationFrame(() => {
+    startModalEl.classList.add('is-open');
+    if (showContinue) {
+      continueBtn.focus({ preventScroll: true });
+    }
+  });
+}
+
+/**
+ * Fecha imediatamente o seletor de nível inicial.
+ */
+function closeStartModal() {
+  startModalEl.classList.remove('is-open');
+  startModalEl.setAttribute('aria-hidden', 'true');
+  startModalEl.hidden = true;
+}
+
+/**
+ * Inicia o jogo a partir do nível selecionado no modal (`RF-015`, `BR-017`).
+ * @param {number} levelNumber
+ * @param {'standard' | 'ultra' | undefined} forceMode
+ */
+function handleSelectStartingLevel(levelNumber, forceMode) {
+  unlockAudio();
+  playSelect();
+  const nextProgress = createProgressForLevel(currentProgress, {
+    levelNumber,
+    forceMode,
+  });
+  saveProgress(nextProgress);
+  closeStartModal();
+  loadStage(nextProgress);
+}
+
+/**
+ * Fecha o modal inicial retomando exatamente o progresso atual.
+ */
+function handleContinueGame() {
+  unlockAudio();
+  playSelect();
+  closeStartModal();
+}
+
+/**
+ * Inicializa preferências, fase persistida, seletor de nível inicial e listeners.
  */
 function init() {
+  const hasSaved = hasSavedProgress();
   currentProgress = loadProgress();
   configureAudio({
     soundEnabled: currentProgress.soundEnabled,
@@ -577,6 +683,40 @@ function init() {
   syncSoundButton(currentProgress.soundEnabled);
 
   loadStage(currentProgress);
+  openStartModal({ showContinue: hasSaved });
+
+  levelPickerBtn.addEventListener('click', () => {
+    if (state.isAnimating) {
+      return;
+    }
+    unlockAudio();
+    playSelect();
+    openStartModal({ showContinue: true });
+  });
+
+  continueBtn.addEventListener('click', handleContinueGame);
+
+  startModalEl.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      return;
+    }
+
+    const chip = target.closest('.level-chip');
+    if (!(chip instanceof HTMLElement)) {
+      return;
+    }
+
+    const levelNumber = Number.parseInt(chip.dataset.level ?? '', 10);
+    if (Number.isNaN(levelNumber)) {
+      return;
+    }
+
+    const rawMode = chip.dataset.mode;
+    const forceMode =
+      rawMode === 'ultra' || rawMode === 'standard' ? rawMode : undefined;
+    handleSelectStartingLevel(levelNumber, forceMode);
+  });
 
   boardEl.addEventListener('click', (event) => {
     const target = event.target;

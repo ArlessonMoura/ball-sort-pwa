@@ -835,6 +835,96 @@ function normalizeProgress(raw) {
 }
 
 /**
+ * Indica se existe progresso previamente salvo no `localStorage` (`v2` ou legado `v1`).
+ * @returns {boolean}
+ */
+export function hasSavedProgress() {
+  const storage = getStorage();
+  if (!storage) {
+    return false;
+  }
+
+  try {
+    return Boolean(
+      storage.getItem(STORAGE_KEY) || storage.getItem(LEGACY_STORAGE_KEY_V1)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Cria um novo `PlayerProgress` para iniciar diretamente em um nível escolhido
+ * pelo jogador, preservando preferências de áudio e háptico (`RF-015`, `BR-017`).
+ * @param {PlayerProgress} current
+ * @param {{ readonly levelNumber: number, readonly forceMode?: GeneratedMode, readonly seed?: number }} selection
+ * @returns {PlayerProgress}
+ */
+export function createProgressForLevel(current, selection) {
+  const levelNumber = Math.max(1, Math.trunc(selection.levelNumber));
+  const levelIndex = levelNumber - 1;
+
+  if (!isInfiniteLevel(levelNumber)) {
+    return Object.freeze({
+      ...current,
+      version: 2,
+      levelIndex,
+      stageIndex: 0,
+      seed: null,
+      mode: 'standard',
+      mystery: false,
+      singleEmpty: false,
+    });
+  }
+
+  const chosenSeed =
+    typeof selection.seed === 'number' && Number.isFinite(selection.seed)
+      ? selection.seed >>> 0
+      : createSeedForLevel(levelNumber);
+
+  if (selection.forceMode === 'ultra') {
+    return Object.freeze({
+      ...current,
+      version: 2,
+      levelIndex,
+      stageIndex: 0,
+      seed: chosenSeed,
+      mode: 'ultra',
+      mystery: true,
+      singleEmpty: false,
+    });
+  }
+
+  if (selection.forceMode === 'standard') {
+    const rng = createSeededRng(chosenSeed);
+    const mystery = rng() < INFINITE_PROBABILITIES.mysteryChance;
+    const singleEmpty = rng() < INFINITE_PROBABILITIES.singleEmptyChance;
+    return Object.freeze({
+      ...current,
+      version: 2,
+      levelIndex,
+      stageIndex: 0,
+      seed: chosenSeed,
+      mode: 'standard',
+      mystery,
+      singleEmpty,
+    });
+  }
+
+  const rolled = rollInfiniteModifiers(chosenSeed);
+  return Object.freeze({
+    ...current,
+    version: 2,
+    levelIndex,
+    stageIndex: 0,
+    seed: rolled.seed,
+    mode: rolled.mode,
+    mystery: rolled.mystery,
+    singleEmpty: rolled.singleEmpty,
+  });
+}
+
+/**
  * Carrega progresso e preferências do `localStorage` (com migração automática de v1).
  * @returns {PlayerProgress}
  */

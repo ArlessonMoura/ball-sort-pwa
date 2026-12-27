@@ -39,18 +39,36 @@
   <body>
     <div id="app" class="app-shell">
       <header class="hud" aria-label="Controles do jogo">
-        <div class="hud-level" aria-live="polite">
-          <div class="hud-level-row">
+        <button
+          id="btn-level-picker"
+          class="hud-level hud-level-btn"
+          type="button"
+          aria-label="Trocar nível inicial"
+          title="Escolher nível"
+        >
+          <div class="hud-level-row" aria-live="polite">
             <span class="hud-level-label">Nível</span>
             <span id="level-number" class="hud-level-value">1</span>
             <span id="level-stage" class="hud-stage-pill" hidden>1/2</span>
+            <svg
+              class="hud-level-chevron"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </div>
           <div class="hud-badges" aria-label="Modificadores da partida">
             <span id="badge-ultra" class="hud-badge hud-badge--ultra" hidden>ULTRA</span>
             <span id="badge-mystery" class="hud-badge hud-badge--mystery" hidden>? Mistério</span>
             <span id="badge-single-empty" class="hud-badge hud-badge--single" hidden>1 Tubo</span>
           </div>
-        </div>
+        </button>
 
         <div class="hud-actions" role="group" aria-label="Ações da partida">
           <button
@@ -145,6 +163,103 @@
           aria-label="Tabuleiro com tubos de esferas"
         ></section>
       </main>
+    </div>
+
+    <div
+      id="start-modal"
+      class="modal-overlay start-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="start-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="modal-card start-card">
+        <div class="start-header">
+          <h1 id="start-title" class="start-title">Ball Sort Puzzle</h1>
+          <p class="start-subtitle">Escolha em qual nível deseja começar</p>
+        </div>
+
+        <button id="btn-continue" class="modal-btn start-continue-btn" type="button" hidden>
+          Continuar
+        </button>
+
+        <div class="level-picker" role="group" aria-label="Seleção de nível inicial">
+          <div class="level-group">
+            <span class="level-group-label">Iniciante · Tutorial</span>
+            <div class="level-grid level-grid--numbers">
+              <button class="level-chip" type="button" data-level="1">
+                <span class="level-chip-num">1</span>
+                <span class="level-chip-meta">2×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="2">
+                <span class="level-chip-num">2</span>
+                <span class="level-chip-meta">2×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="3">
+                <span class="level-chip-num">3</span>
+                <span class="level-chip-meta">2×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="4">
+                <span class="level-chip-num">4</span>
+                <span class="level-chip-meta">2×</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="level-group">
+            <span class="level-group-label">Intermediário · Evolução</span>
+            <div class="level-grid level-grid--numbers level-grid--six">
+              <button class="level-chip" type="button" data-level="5">
+                <span class="level-chip-num">5</span>
+                <span class="level-chip-meta">3×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="6">
+                <span class="level-chip-num">6</span>
+                <span class="level-chip-meta">3×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="7">
+                <span class="level-chip-num">7</span>
+                <span class="level-chip-meta">3×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="8">
+                <span class="level-chip-num">8</span>
+                <span class="level-chip-meta">3×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="9">
+                <span class="level-chip-num">9</span>
+                <span class="level-chip-meta">3×</span>
+              </button>
+              <button class="level-chip" type="button" data-level="10">
+                <span class="level-chip-num">10</span>
+                <span class="level-chip-meta">3×</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="level-group">
+            <span class="level-group-label">Avançado · Desafio</span>
+            <div class="level-grid level-grid--special">
+              <button class="level-chip level-chip--special" type="button" data-level="11">
+                <span class="level-chip-num">11</span>
+                <span class="level-chip-meta">Transição</span>
+              </button>
+              <button class="level-chip level-chip--pro" type="button" data-level="12">
+                <span class="level-chip-num">Pro</span>
+                <span class="level-chip-meta">35× · Nív. 12</span>
+              </button>
+              <button class="level-chip level-chip--expert" type="button" data-level="13" data-mode="standard">
+                <span class="level-chip-num">Expert ∞</span>
+                <span class="level-chip-meta">Procedural</span>
+              </button>
+              <button class="level-chip level-chip--ultra" type="button" data-level="13" data-mode="ultra">
+                <span class="level-chip-num">Ultra</span>
+                <span class="level-chip-meta">14+ tubos</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div

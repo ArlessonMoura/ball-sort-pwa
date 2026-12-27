@@ -132,3 +132,18 @@
   - **Dependências:** TASK-008, TASK-009, TASK-010, TASK-011, TASK-012.
   - **Arquivos:** `src/main.js`, `src/juice/animator.js`, `src/juice/particles.js`.
   - **Critérios de Aceitação:** Fluxo completo validado (tutorial 1–4, fixação 5–10, transição 11–12, infinito procedural, Ultra 14+ tubos e *Mystery Mode*), `npx tsc -p jsconfig.json --noEmit` sem erros e `npm run build` abaixo de `100 KB gzip`.
+
+---
+
+## Fase 06 — Seleção de Nível Inicial *(Concluída — v2.2)*
+
+**Objetivo:** Permitir que o jogador escolha diretamente o nível inicial ao abrir o jogo (ou durante a partida pelo HUD), mantendo retomada rápida para quem já possui progresso salvo.
+
+### Etapa 06.01 — Seletor de Nível e Retomada
+
+- **TASK-014: Modal de Seleção de Nível Inicial e Acesso pelo HUD** *(Concluída)*
+  - **Objetivo:** Criar modal glassmorphism exibido na inicialização com Níveis 1–4 (Iniciante · Tutorial), 5–10 (Intermediário · Evolução), 11, Pro (12), Expert ∞ e atalho direto Ultra, botão "Continuar" quando houver progresso salvo e abertura pelo botão de nível no HUD.
+  - **Requisitos / Regras:** BR-017, RF-015, RNF-001, RNF-008.
+  - **Dependências:** TASK-013.
+  - **Arquivos:** `src/game/levels.js`, `index.html`, `src/style.css`, `src/main.js`.
+  - **Critérios de Aceitação:** Seleção inicia o nível correto preservando áudio/háptico; Ultra gera tabuleiro `14+` tubos com Mystery; responsivo a partir de `320px`; `tsc` e `build` passam sem erros.

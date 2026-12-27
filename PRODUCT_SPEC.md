@@ -92,3 +92,7 @@ A progressão do jogo é dividida em quatro faixas bem definidas:
     2. **Bolas ocultas (*Mystery Mode*)** ativo;
     3. Apenas **`1` ou `2` tubos vazios** de manobra.
   - Deve ser claramente identificado na interface por badge visual (`ULTRA`) sem quebrar o conforto de toque em retrato mobile.
+- **BR-017 (Seleção de Nível Inicial):**
+  - Ao abrir o aplicativo, o jogador pode escolher diretamente em qual nível iniciar (**Níveis 1–10**, **Nível 11**, **Pro (12)**, **Expert ∞ (13+)** ou partida direta **Ultra**), sem obrigar jogadores experientes a percorrerem os níveis de tutorial.
+  - Havendo progresso salvo previamente, a tela inicial também oferece ação destacada para **Continuar** exatamente de onde o jogador parou.
+  - Durante a partida, o jogador pode reabrir o seletor tocando no indicador de nível no HUD superior, preservando suas preferências de áudio e vibração.
